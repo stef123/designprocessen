@@ -22,6 +22,15 @@ window.DPA = {
       text: 'Låt riktiga människor prova prototypen. Testet visar vad som fungerar och skickar dig ofta tillbaka till ett tidigare steg.' }
   ],
 
+  templates: [
+    { slug: 'antagandekarta', name: 'Antagandekarta', phase: 'discover', method: 'antagande', text: 'Gör dina antaganden om målgruppen synliga och gör om de viktigaste osäkra till intervjufrågor.' },
+    { slug: 'empatikarta', name: 'Empatikarta', phase: 'define', method: 'empatikarta', text: 'Sammanfatta vad användaren säger, tänker, gör och känner, och ringa in behovet. Gärna utskriven i A3.' },
+    { slug: 'pov', name: 'POV', phase: 'define', method: 'pov', text: 'Formulera problemet i tre delar, skärp det med varför-frågor och testa det.' },
+    { slug: 'hmw', name: 'HMW', phase: 'bridge', method: 'hmw', text: 'Gör om din POV till frågor att idéa kring och välj den som väcker flest idéer.' },
+    { slug: 'crazy8', name: 'Crazy 8', phase: 'develop', method: 'crazy8', text: 'Åtta idéer på åtta minuter, med plats för din HMW och tips om hur man väljer.' },
+    { slug: 'crazy8-rutor', name: 'Crazy 8 – bara rutor', phase: 'develop', method: 'crazy8', text: 'Samma övning med maximalt stora rutor: bara namn och åtta rutor.' }
+  ],
+
   methods: [
     { id: 'lightning', name: 'Lightning demos', phase: 'discover',
       why: 'Fyller på med inspiration och visar hur andra har löst liknande problem – innan ni låser er vid en egen idé.',

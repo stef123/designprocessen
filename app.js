@@ -10,7 +10,7 @@
   };
 
   /* ---------- Vyer ---------- */
-  const views = ['utforska', 'metoder', 'ova', 'case', 'ordlista'];
+  const views = ['utforska', 'metoder', 'ova', 'mallar', 'case', 'ordlista'];
   function route() {
     const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'utforska';
     views.forEach((n) => $('#view-' + n).classList.toggle('on', n === v));
@@ -105,6 +105,16 @@
   fig.addEventListener('click', activate);
   fig.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && activate(e)) e.preventDefault(); });
 
+  /* ---------- Mallar ---------- */
+  const tplLinks = (mid) => D.templates.filter((t) => t.method === mid)
+    .map((t) => `<p class="tpl-links"><b>Mall:</b> <a href="mallar/${t.slug}.pdf" download>${esc(t.name)} (PDF)</a></p>`).join('');
+  function renderTemplates() {
+    $('#tpls').innerHTML = D.templates.map((t) => `<article class="card"><span class="tag">${phaseName[t.phase]}</span><h3>${esc(t.name)}</h3><p>${esc(t.text)}</p>
+      <div class="row tpl-actions"><a class="btn on" href="mallar/${t.slug}.pdf" download>Ladda ner PDF</a><a class="btn" href="mallar/${t.slug}.html" target="_blank" rel="noopener">Öppna och skriv ut</a></div>
+      <button class="more" data-open="${t.method}">Om metoden</button></article>`).join('');
+  }
+  $('#tpls').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) openCard(b.dataset.open); });
+
   /* ---------- Metodkort ---------- */
   const cardHTML = (m, full) => `
     <span class="tag">${phaseName[m.phase]}</span>
@@ -113,7 +123,7 @@
     ${full ? `<h4>Så här</h4><ol>${m.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
     <h4>Klart när</h4><p>${esc(m.done)}</p>
     <h4>Vanliga misstag</h4><ul>${m.mistakes.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-    ${m.template ? '<p><b>Mall:</b> finns som utskrift.</p>' : ''}` : ''}
+    ${tplLinks(m.id)}` : ''}
     <div class="ex"><div class="w"><b>Svagt</b>${esc(m.weak)}</div><div class="g"><b>Bättre</b>${esc(m.good)}</div></div>`;
   let filter = 'alla';
   function renderCards() {
@@ -179,5 +189,5 @@
   }
   $('#q').addEventListener('input', (e) => renderGloss(e.target.value));
 
-  setModel('dd'); renderCards(); renderList(); renderEx(); renderGloss(); route();
+  setModel('dd'); renderTemplates(); renderCards(); renderList(); renderEx(); renderGloss(); route();
 }

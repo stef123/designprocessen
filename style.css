@@ -74,3 +74,8 @@ dialog h4{margin:14px 0 4px;font-size:15px;color:var(--ind)}
 .fig .dt:focus-visible circle{stroke:var(--cor);stroke-width:9}
 .fig .chip:focus-visible rect{stroke:var(--cor);stroke-width:5}
 .fig .half:focus-visible{stroke:var(--cor);stroke-width:8}
+
+.btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn.on{background:var(--ind);color:var(--bg)}
+.tpl-actions{margin-top:auto}
+.tpl-links a{font-weight:600}

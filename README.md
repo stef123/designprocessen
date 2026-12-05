@@ -7,6 +7,7 @@ Ett övningsverktyg om double diamond, design thinking och designmetoder för WD
 - `index.html` – sidans struktur och flikarna
 - `style.css` – utseendet (färger högst upp i `:root`)
 - `app.js` – logiken: diamanten, korten, övningarna, ordlistan
+- `mallar/` – utskriftsmallar i A4 liggande, som HTML och PDF
 - `data.js` – **allt innehåll**: faser, metodkort, övningar, case och ordlista. Redigera här för att ändra texter eller lägga till metoder och övningsfrågor.
 
 ## Publicera på GitHub Pages
