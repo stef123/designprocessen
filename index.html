@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designprocessens anatomi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#utforska">Designprocessens anatomi</a>
+  <nav class="tabs" aria-label="Avsnitt">
+    <a href="#utforska" data-view="utforska">Utforska</a>
+    <a href="#metoder" data-view="metoder">Metoder</a>
+    <a href="#ova" data-view="ova">Öva</a>
+    <a href="#case" data-view="case">Case</a>
+    <a href="#ordlista" data-view="ordlista">Ordlista</a>
+  </nav>
+</header>
+
+<main>
+  <section id="view-utforska" class="view">
+    <div class="band intro">
+      <h1>Designprocessen – klicka dig igenom modellerna</h1>
+      <p class="lead" id="model-lead">Fyra faser, två diamanter. Först hittar ni rätt problem, sedan rätt lösning. Klicka på en fas eller en metod.</p>
+      <div class="filters" id="models" role="group" aria-label="Välj modell">
+        <button data-model="dd" class="on" aria-pressed="true">Double diamond</button>
+        <button data-model="dt" aria-pressed="false">Design thinking</button>
+        <button data-model="both" aria-pressed="false">Jämför</button>
+      </div>
+    </div>
+    <div class="band">
+      <div class="fig" id="dd"></div>
+      <div class="phase-info" id="phase-info" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="view-metoder" class="view">
+    <div class="band intro">
+      <h1>Metoderna</h1>
+      <p class="lead">Varje kort svarar på samma frågor: varför, hur, när är jag klar och vad brukar gå fel?</p>
+      <div class="filters" id="filters" role="group" aria-label="Filtrera på fas"></div>
+    </div>
+    <div class="band"><div class="cards" id="cards"></div></div>
+  </section>
+
+  <section id="view-ova" class="view">
+    <div class="band intro">
+      <h1>Öva på att träffa rätt</h1>
+      <p class="lead">Korta övningar med direkt feedback. Dina resultat sparas bara i den här webbläsaren.</p>
+    </div>
+    <div class="band ova">
+      <div class="exlist" id="exlist" role="tablist" aria-label="Övningar"></div>
+      <div class="exbox" id="exbox"></div>
+    </div>
+  </section>
+
+  <section id="view-case" class="view">
+    <div class="band intro">
+      <h1>Case: korpenlagets webbplats</h1>
+      <p class="lead">Ett exempel genom hela processen – vad som gjordes i varje steg och varför.</p>
+    </div>
+    <div class="band"><ol class="timeline" id="timeline"></ol></div>
+  </section>
+
+  <section id="view-ordlista" class="view">
+    <div class="band intro">
+      <h1>Ordlista</h1>
+      <label class="search"><span>Sök</span><input id="q" type="search" placeholder="Till exempel POV"></label>
+    </div>
+    <div class="band"><table class="gloss stack" id="gloss"><thead><tr><th>Svenska</th><th>Engelska</th><th>Förklaring</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+
+<dialog id="card-dialog"><div id="dialog-body"></div><form method="dialog"><button class="btn">Stäng</button></form></dialog>
+
+<footer class="foot">Ett övningsverktyg för WDA102 Webbdesign, Högskolan Väst. Exempel: korpenlaget.</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
