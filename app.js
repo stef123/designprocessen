@@ -13,7 +13,7 @@
   const views = ['utforska', 'metoder', 'ova', 'mallar', 'case', 'ordlista'];
   function route() {
     const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'utforska';
-    views.forEach((n) => $('#view-' + n).classList.toggle('on', n === v));
+    views.forEach((n) => { const el = $('#view-' + n); const on = n === v; el.classList.toggle('on', on); if (on) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); } });
     document.querySelectorAll('.tabs a').forEach((a) => { if (a.dataset.view === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     window.scrollTo(0, 0);
   }
@@ -44,10 +44,19 @@
     fig.innerHTML = s + '</svg>';
     fig.querySelectorAll('svg text').forEach((t) => t.setAttribute('font-family', 'Inter, sans-serif'));
   }
+  function markSelected(sel, attr, id) {
+    fig.classList.add('has-sel');
+    fig.querySelectorAll(sel).forEach((el) => el.classList.toggle('sel', el.dataset[attr] === id));
+  }
+  function swapInfo(html) {
+    const box = $('#phase-info');
+    box.innerHTML = html; box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+  }
   function showPhase(id) {
+    markSelected('.half', 'phase', id);
     const p = D.phases.find((x) => x.id === id);
-    const ms = D.methods.filter((m) => m.phase === id).map((m) => esc(m.name)).join(', ');
-    $('#phase-info').innerHTML = `<h2>${p.name}: ${esc(p.short)}</h2><p><span class="mode">${p.mode}.</span> ${esc(p.text)}</p><p><b>Metoder:</b> ${ms}</p>`;
+    const btns = D.methods.filter((m) => m.phase === id).map((m) => `<button class="mini" data-open="${m.id}">${esc(m.name)}</button>`).join(' ');
+    swapInfo(`<h2>${p.name}: ${esc(p.short)}</h2><p><span class="mode">${p.mode}.</span> ${esc(p.text)}</p><p class="minis"><b>Metoder:</b> ${btns}</p>`);
   }
   /* ---------- Design thinking ---------- */
   const DT_ARROW = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ind)"/></marker></defs>';
@@ -76,11 +85,12 @@
     fig.querySelector('svg').insertAdjacentHTML('beforeend', DT_ARROW + dtCircles([412, 777, 1142, 1395, 1605], 82, 450, false));
   }
   function showDT(id) {
+    markSelected('.dt', 'dt', id);
     const st = D.dtSteps.find((x) => x.id === id);
     const dd = D.phases.find((p) => p.id === st.dd);
     const ms = st.methods.map((mid) => D.methods.find((m) => m.id === mid)).filter(Boolean)
       .map((m) => `<button class="mini" data-open="${m.id}">${esc(m.name)}</button>`).join(' ');
-    $('#phase-info').innerHTML = `<h2>${st.name}: ${esc(st.sv)}</h2><p>${esc(st.text)}</p><p><b>Motsvarar i double diamond:</b> ${dd.name} – ${esc(dd.short.toLowerCase())}.</p><p class="minis"><b>Metoder i kursen:</b> ${ms}</p>`;
+    swapInfo(`<h2>${st.name}: ${esc(st.sv)}</h2><p>${esc(st.text)}</p><p><b>Motsvarar i double diamond:</b> ${dd.name} – ${esc(dd.short.toLowerCase())}.</p><p class="minis"><b>Metoder i kursen:</b> ${ms}</p>`);
   }
   const leads = {
     dd: 'Fyra faser, två diamanter. Först hittar ni rätt problem, sedan rätt lösning. Klicka på en fas eller en metod.',
@@ -88,6 +98,8 @@
     both: 'Design thinking ovanpå double diamond. Samma tänk: design thinking lyfter empati och test, double diamond visar när ni öppnar upp och när ni väljer. Klicka på en cirkel.'
   };
   function setModel(m) {
+    fig.classList.remove('has-sel');
+    fig.classList.remove('draw'); void fig.offsetWidth; fig.classList.add('draw');
     $('#models').querySelectorAll('button').forEach((b) => { const on = b.dataset.model === m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     $('#model-lead').textContent = leads[m];
     if (m === 'dd') { drawDiamond(); showPhase('discover'); }
@@ -109,7 +121,7 @@
   const tplLinks = (mid) => D.templates.filter((t) => t.method === mid)
     .map((t) => `<p class="tpl-links"><b>Mall:</b> <a href="mallar/${t.slug}.pdf" download>${esc(t.name)} (PDF)</a></p>`).join('');
   function renderTemplates() {
-    $('#tpls').innerHTML = D.templates.map((t) => `<article class="card"><span class="tag">${phaseName[t.phase]}</span><h3>${esc(t.name)}</h3><p>${esc(t.text)}</p>
+    $('#tpls').innerHTML = D.templates.map((t, i) => `<article class="card" style="--i:${i}"><span class="tag">${phaseName[t.phase]}</span><h3>${esc(t.name)}</h3><p>${esc(t.text)}</p>
       <div class="row tpl-actions"><a class="btn on" href="mallar/${t.slug}.pdf" download>Ladda ner PDF</a><a class="btn" href="mallar/${t.slug}.html" target="_blank" rel="noopener">Öppna och skriv ut</a></div>
       <button class="more" data-open="${t.method}">Om metoden</button></article>`).join('');
   }
@@ -130,10 +142,11 @@
     const fs = [['alla', 'Alla'], ['discover', 'Discover'], ['define', 'Define'], ['bridge', 'HMW'], ['develop', 'Develop'], ['deliver', 'Deliver']];
     $('#filters').innerHTML = fs.map(([id, n]) => `<button data-f="${id}" class="${filter === id ? 'on' : ''}" aria-pressed="${filter === id}">${n}</button>`).join('');
     $('#cards').innerHTML = D.methods.filter((m) => filter === 'alla' || m.phase === filter)
-      .map((m) => `<article class="card">${cardHTML(m, false)}<button class="more" data-open="${m.id}">Hela kortet</button></article>`).join('');
+      .map((m, i) => `<article class="card" style="--i:${i}">${cardHTML(m, false)}<button class="more" data-open="${m.id}">Hela kortet</button></article>`).join('');
   }
   $('#filters').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { filter = b.dataset.f; renderCards(); } });
   $('#cards').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) openCard(b.dataset.open); });
+  $('#card-dialog').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
   function openCard(id) {
     const m = D.methods.find((x) => x.id === id); if (!m) return;
     $('#dialog-body').innerHTML = cardHTML(m, true);
@@ -144,48 +157,89 @@
   /* ---------- Öva ---------- */
   let cur = D.exercises[0].id, idx = 0, answered = false, right = 0;
   const scores = store.get('scores', {});
+  function updateBadge() {
+    const done = D.exercises.filter((x) => scores[x.id] === x.items.length).length;
+    const b = $('#ova-badge'); if (!b) return;
+    b.textContent = `${done}/${D.exercises.length}`;
+    b.title = `${done} av ${D.exercises.length} övningar med alla rätt`;
+    b.classList.toggle('full', done === D.exercises.length);
+  }
   function renderList() {
     $('#exlist').innerHTML = D.exercises.map((x) => {
-      const sc = scores[x.id]; const on = x.id === cur;
-      return `<button role="tab" aria-selected="${on}" class="${on ? 'on' : ''}" data-ex="${x.id}"><span>${esc(x.title)}</span><span class="score">${sc != null ? sc + '/' + x.items.length : ''}</span></button>`;
+      const sc = scores[x.id]; const on = x.id === cur; const full = sc === x.items.length;
+      return `<button role="tab" aria-selected="${on}" class="${on ? 'on' : ''}" data-ex="${x.id}"><span>${esc(x.title)}</span><span class="score ${full ? 'full' : ''}">${full ? '✓ ' : ''}${sc != null ? sc + '/' + x.items.length : ''}</span></button>`;
     }).join('');
+    updateBadge();
   }
   function renderEx() {
     const x = D.exercises.find((e) => e.id === cur), it = x.items[idx];
     if (!it) {
-      scores[x.id] = right; store.set('scores', scores); renderList();
-      $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p class="q">${right} av ${x.items.length} rätt.</p><p>${right === x.items.length ? 'Snyggt – du träffar rätt.' : 'Läs förklaringarna igen och prova en gång till.'}</p><div class="row"><button class="on" data-act="again">Gör om</button></div>`;
+      const best = Math.max(scores[x.id] ?? 0, right), first = scores[x.id] == null;
+      scores[x.id] = best; store.set('scores', scores); renderList();
+      const n = x.items.length, pct = right / n, full = right === n;
+      const next = D.exercises.find((e) => (scores[e.id] ?? -1) < e.items.length && e.id !== x.id);
+      const C = 2 * Math.PI * 52;
+      const msg = full ? 'Alla rätt – du träffar rätt.' : pct >= 0.6 ? 'Nästan! Läs förklaringarna på de du missade och prova igen.' : 'Bra start. Läs förklaringarna och prova en gång till – det sitter bättre andra gången.';
+      $('#exbox').innerHTML = `<div class="result ${full ? 'full' : ''}">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar" style="stroke-dasharray:${C};--off:${C * (1 - pct)}px;stroke-dashoffset:${C}px"/></svg>
+        <div class="res-text"><h2>${esc(x.title)}</h2><p class="q"><span class="count" data-to="${right}">0</span> av ${n} rätt</p><p>${msg}${!first && best > right ? ` Ditt bästa: ${best} av ${n}.` : ''}</p>
+        <div class="row"><button data-act="again">Gör om</button>${next ? `<button class="on" data-act="goto" data-ex="${next.id}">Nästa övning: ${esc(next.title)}</button>` : ''}</div></div></div>`;
+      const cnt = $('#exbox .count'); let k = 0;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) cnt.textContent = right; else { const t = setInterval(() => { cnt.textContent = Math.min(++k, right); if (k >= right) clearInterval(t); }, 90); }
+      requestAnimationFrame(() => requestAnimationFrame(() => { const bar = $('#exbox .ring .bar'); if (bar) bar.style.strokeDashoffset = 'var(--off)'; }));
+      const nb = $('#exbox [data-act=goto]') || $('#exbox [data-act=again]'); nb && nb.focus({ preventScroll: true });
       return;
     }
     const opts = x.choose ? it.choices : x.options;
     $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>
-      <div class="progress" aria-hidden="true"><i style="width:${(idx / x.items.length) * 100}%"></i></div>
+      <div class="progress-row"><div class="progress" aria-hidden="true"><i style="width:${(Math.max(idx - 1, 0) / x.items.length) * 100}%" data-w="${(idx / x.items.length) * 100}%"></i></div><span class="pcount">${idx + 1} / ${x.items.length}</span></div>
       <p class="q">${x.choose ? esc(it.q) + ': välj den bästa' : esc(it.q)}</p>
-      <div class="answers ${x.choose ? 'col' : ''}">${opts.map((o, i) => `<button data-a="${i}">${esc(o)}</button>`).join('')}</div>
+      <div class="answers ${x.choose ? 'col' : ''}">${opts.map((o, i) => `<button data-a="${i}"><kbd aria-hidden="true">${i + 1}</kbd>${esc(o)}</button>`).join('')}</div>
+      <p class="hint">Tips: svara med siffertangenterna, gå vidare med Enter.</p>
       <div id="fb" aria-live="polite"></div>`;
     answered = false;
+    requestAnimationFrame(() => { const bar = $('#exbox .progress i'); if (bar) bar.style.width = bar.dataset.w; });
   }
   $('#exlist').addEventListener('click', (e) => { const b = e.target.closest('[data-ex]'); if (b) { cur = b.dataset.ex; idx = 0; right = 0; renderList(); renderEx(); } });
   $('#exbox').addEventListener('click', (e) => {
     const x = D.exercises.find((q) => q.id === cur);
     if (e.target.closest('[data-act=again]')) { idx = 0; right = 0; return renderEx(); }
+    const g = e.target.closest('[data-act=goto]'); if (g) { cur = g.dataset.ex; idx = 0; right = 0; renderList(); return renderEx(); }
     if (e.target.closest('[data-act=next]')) { idx++; return renderEx(); }
     const b = e.target.closest('[data-a]'); if (!b || answered) return;
     answered = true;
     const it = x.items[idx], ok = +b.dataset.a === it.a; if (ok) right++;
     const correct = (x.choose ? it.choices : x.options)[it.a];
-    $('#exbox').querySelectorAll('[data-a]').forEach((btn) => { btn.disabled = true; if (+btn.dataset.a === it.a) btn.classList.add('on'); });
-    $('#fb').innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}"><b>${ok ? 'Rätt.' : 'Inte riktigt – rätt svar: ' + esc(correct) + '.'}</b> ${esc(it.why)}</div><div class="row"><button class="on" data-act="next">${idx + 1 < x.items.length ? 'Nästa' : 'Se resultat'}</button></div>`;
+    $('#exbox').querySelectorAll('[data-a]').forEach((btn) => { btn.disabled = true; if (+btn.dataset.a === it.a) btn.classList.add('correct'); });
+    if (!ok) b.classList.add('wrong');
+    $('#fb').innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}"><b>${ok ? '✓ Rätt.' : 'Inte riktigt – rätt svar: ' + esc(correct) + '.'}</b> ${esc(it.why)}</div><div class="row"><button class="on" data-act="next">${idx + 1 < x.items.length ? 'Nästa' : 'Se resultat'} <span aria-hidden="true">→</span></button></div>`;
+    $('#fb [data-act=next]').focus({ preventScroll: true });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!$('#view-ova').classList.contains('on') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) || $('#card-dialog').open) return;
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 9) { const b = $(`#exbox [data-a="${n - 1}"]`); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
   });
 
   /* ---------- Case ---------- */
-  $('#timeline').innerHTML = D.caseSteps.map((s) => `<li><span class="ph" style="background:${phaseFill[s.phase]}">${phaseName[s.phase]}</span><div><h3>${esc(s.method)}</h3><p class="did">${esc(s.did)}</p><p class="why"><b>Varför:</b> ${esc(s.why)}</p></div></li>`).join('');
+  $('#timeline').innerHTML = D.caseSteps.map((s) => `<li class="reveal"><span class="ph" style="background:${phaseFill[s.phase]}">${phaseName[s.phase]}</span><div><h3>${esc(s.method)}</h3><p class="did">${esc(s.did)}</p><p class="why"><b>Varför:</b> ${esc(s.why)}</p></div></li>`).join('');
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.2 });
+    document.querySelectorAll('#timeline .reveal').forEach((li) => io.observe(li));
+  } else document.querySelectorAll('#timeline .reveal').forEach((li) => li.classList.add('in'));
 
   /* ---------- Ordlista ---------- */
+  const mark = (s, t) => { const e = esc(s); if (!t) return e; const i = s.toLowerCase().indexOf(t); return i < 0 ? e : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + t.length)) + '</mark>' + esc(s.slice(i + t.length)); };
   function renderGloss(q = '') {
     const t = q.trim().toLowerCase();
-    $('#gloss tbody').innerHTML = D.glossary.filter((g) => !t || g.join(' ').toLowerCase().includes(t))
-      .map(([sv, en, def]) => `<tr><td data-l="Svenska">${esc(sv)}</td><td data-l="Engelska">${esc(en)}</td><td data-l="Förklaring">${esc(def)}</td></tr>`).join('') || '<tr><td colspan="3">Inga träffar.</td></tr>';
+    const rows = D.glossary.filter((g) => !t || g.join(' ').toLowerCase().includes(t));
+    $('#gloss tbody').innerHTML = rows.map(([sv, en, def]) => `<tr><td data-l="Svenska">${mark(sv, t)}</td><td data-l="Engelska">${mark(en, t)}</td><td data-l="Förklaring">${mark(def, t)}</td></tr>`).join('')
+      || `<tr><td colspan="3" class="empty">Inga träffar på ”${esc(q.trim())}”. Prova ett kortare ord, eller sök på engelska.</td></tr>`;
+    $('#gcount').textContent = t ? `${rows.length} av ${D.glossary.length} begrepp` : `${D.glossary.length} begrepp`;
   }
   $('#q').addEventListener('input', (e) => renderGloss(e.target.value));
 

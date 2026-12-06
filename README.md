@@ -21,3 +21,7 @@ Inget byggsteg behövs. Sidan fungerar också om man öppnar `index.html` direkt
 ## Data och databas
 
 Sidan är helt statisk. Studenternas övningsresultat sparas bara i deras egen webbläsare (localStorage). Vill du samla in svar eller se studenternas framsteg behövs en extern tjänst, till exempel Supabase eller Firebase, eftersom GitHub Pages inte kan köra någon server eller databas.
+
+## Logotyp
+
+Lägg Högskolan Västs logotyp som `img/hogskolan-vast-logo.svg` (vit eller ljus version, eftersom sidhuvudet är mörkt). Den visas då automatiskt i sidhuvudet. Saknas filen visas bara sidans namn.

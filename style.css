@@ -79,3 +79,90 @@ dialog h4{margin:14px 0 4px;font-size:15px;color:var(--ind)}
 .btn.on{background:var(--ind);color:var(--bg)}
 .tpl-actions{margin-top:auto}
 .tpl-links a{font-weight:600}
+
+/* ---------- Interaktion och rörelse ---------- */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--fast:160ms;--mid:280ms}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{height:34px;width:auto;padding-right:12px;border-right:1px solid rgba(255,255,255,.35)}
+.badge{display:inline-grid;place-items:center;min-width:34px;height:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12px;font-weight:700}
+.badge:empty{display:none}
+.tabs a[aria-current=page] .badge{background:var(--soft);color:var(--deep)}
+.badge.full{background:var(--cor);color:#fff}
+.tabs a{transition:background var(--fast),color var(--fast)}
+.tabs a:not([aria-current]):hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* vyer glider in */
+.view.enter{animation:viewIn var(--mid) var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view.enter .card{animation:cardIn 360ms var(--ease) both;animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* knappar: hover, tryck */
+button,.btn{transition:background var(--fast),color var(--fast),transform var(--fast),box-shadow var(--fast)}
+button:not(:disabled):hover,.btn:hover{box-shadow:0 2px 0 var(--line)}
+button:not(:disabled):active,.btn:active{transform:scale(.97)}
+button:disabled{cursor:default}
+
+/* kort lyfter vid hover */
+.card{transition:transform var(--mid) var(--ease),box-shadow var(--mid) var(--ease),border-color var(--fast)}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,36,51,.10);border-color:var(--ind)}
+
+/* diamanten: rita in, välj, dimma övriga */
+.fig.draw svg{animation:figIn 420ms var(--ease)}
+@keyframes figIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.fig .half,.fig .dt circle{transition:opacity var(--mid),filter var(--mid),stroke var(--fast)}
+.fig.has-sel .half:not(.sel){opacity:.55}
+.fig .half.sel{stroke:var(--cor);stroke-width:8}
+.fig.has-sel .dt:not(.sel) circle{opacity:.6}
+.fig .dt.sel circle{stroke:var(--cor);stroke-width:9}
+.fig .chip{transition:transform var(--fast) var(--ease);transform-box:fill-box;transform-origin:center}
+.fig .chip:hover{transform:scale(1.04)}
+.phase-info.swap{animation:infoIn var(--mid) var(--ease)}
+@keyframes infoIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* dialog */
+dialog[open]{animation:dlgIn 220ms var(--ease)}
+dialog[open]::backdrop{animation:fadeIn 220ms ease}
+@keyframes dlgIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* övningar */
+.progress-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.progress-row .progress{flex:1}
+.progress i{transition:width 400ms var(--ease)}
+.pcount{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.answers button{display:inline-flex;align-items:center;gap:10px}
+kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:6px;border:1px solid currentColor;font:600 12px Inter,sans-serif;opacity:.7}
+.answers button.correct{background:var(--ok);border-color:var(--ok);color:#fff;animation:pop 320ms var(--ease)}
+.answers button.wrong{border-color:var(--bad);color:var(--bad);animation:shake 360ms ease}
+.answers button:disabled:not(.correct):not(.wrong){opacity:.5}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.fb{animation:infoIn var(--mid) var(--ease)}
+.hint{font-size:13px;color:var(--muted);margin:14px 0 0}
+.score.full{color:var(--ok)}
+.exlist button.on .score.full{color:inherit}
+.result{display:flex;flex-wrap:wrap;align-items:center;gap:28px;animation:infoIn var(--mid) var(--ease)}
+.ring{width:140px;height:140px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .track{stroke:var(--line)}
+.ring .bar{stroke:var(--ind);stroke-linecap:round;transition:stroke-dashoffset 900ms var(--ease)}
+.result.full .ring .bar{stroke:var(--ok)}
+.result.full .ring{animation:pop 500ms var(--ease) 900ms}
+.res-text{flex:1;min-width:240px}
+
+/* case: stegen tonas in när man scrollar */
+.timeline .reveal{opacity:0;transform:translateY(14px);transition:opacity 500ms var(--ease),transform 500ms var(--ease)}
+.timeline .reveal.in{opacity:1;transform:none}
+
+/* ordlista */
+.gcount{font-size:13px;color:var(--muted);margin:8px 0 0}
+mark{background:light-dark(#fbe3da,#5a3a35);color:inherit;border-radius:3px;padding:0 2px}
+.gloss .empty{color:var(--muted);font-style:italic}
+.gloss tbody tr{transition:background var(--fast)}
+.gloss tbody tr:hover{background:var(--soft)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .timeline .reveal{opacity:1;transform:none}
+}

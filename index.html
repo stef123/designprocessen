@@ -10,11 +10,11 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#utforska">Designprocessens anatomi</a>
+  <a class="brand" href="#utforska"><img class="logo" src="img/hogskolan-vast-logo.svg" alt="Högskolan Väst" onerror="this.remove()"><span>Designprocessens anatomi</span></a>
   <nav class="tabs" aria-label="Avsnitt">
     <a href="#utforska" data-view="utforska">Utforska</a>
     <a href="#metoder" data-view="metoder">Metoder</a>
-    <a href="#ova" data-view="ova">Öva</a>
+    <a href="#ova" data-view="ova">Öva <span class="badge" id="ova-badge"></span></a>
     <a href="#mallar" data-view="mallar">Mallar</a>
     <a href="#case" data-view="case">Case</a>
     <a href="#ordlista" data-view="ordlista">Ordlista</a>
@@ -77,7 +77,8 @@
   <section id="view-ordlista" class="view">
     <div class="band intro">
       <h1>Ordlista</h1>
-      <label class="search"><span>Sök</span><input id="q" type="search" placeholder="Till exempel POV"></label>
+      <label class="search"><span>Sök</span><input id="q" type="search" placeholder="Till exempel POV" autocomplete="off"></label>
+      <p class="gcount" id="gcount" aria-live="polite"></p>
     </div>
     <div class="band"><table class="gloss stack" id="gloss"><thead><tr><th>Svenska</th><th>Engelska</th><th>Förklaring</th></tr></thead><tbody></tbody></table></div>
   </section>
@@ -85,7 +86,7 @@
 
 <dialog id="card-dialog"><div id="dialog-body"></div><form method="dialog"><button class="btn">Stäng</button></form></dialog>
 
-<footer class="foot">Ett övningsverktyg för WDA102 Webbdesign, Högskolan Väst. Exempel: korpenlaget.</footer>
+<footer class="foot">Ett övningsverktyg för WDA102 Webbdesign vid Högskolan Väst. Exempel: korpenlaget.</footer>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
