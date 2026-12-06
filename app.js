@@ -163,7 +163,9 @@
     x.vi = opts[Math.floor(Math.random() * opts.length)];
     const v = x.variants[x.vi];
     x.texts = [{ who: v.who, lines: v.lines }];
-    x.items = shuffle(v.items).slice(0, x.pick).map((it) => ({ ...it, text: 0 }));
+    const multis = shuffle(v.items.filter((i) => i.multi)), singles = shuffle(v.items.filter((i) => !i.multi));
+    const nm = multis.length ? 1 : 0;
+    x.items = shuffle([...multis.slice(0, nm), ...singles.slice(0, x.pick - nm)]).map((it) => ({ ...it, text: 0 }));
   }
   D.exercises.forEach(prepare);
   const scores = store.get('scores', {});
@@ -236,12 +238,16 @@
     } else {
       $('#fb').innerHTML = ''; $('#qhint').hidden = false;
       box.classList.remove('answered');
-      box.querySelectorAll('.seg').forEach((s) => { s.removeAttribute('aria-disabled'); s.classList.remove('correct', 'wrong'); });
+      box.querySelectorAll('.seg').forEach((s) => { s.removeAttribute('aria-disabled'); s.removeAttribute('aria-pressed'); s.classList.remove('correct', 'wrong', 'picked', 'missed'); });
       $('#qcard').animate([{ transform: 'scale(.985)', opacity: .6 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
       const q = $('#qcard'); if (q.getBoundingClientRect().top < 0 || q.getBoundingClientRect().top > innerHeight * 0.6) q.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
     $('#findq').textContent = it.q;
-    $('#qlabel').textContent = `Fråga ${idx + 1} av ${x.items.length}`;
+    $('#qlabel').textContent = `Fråga ${idx + 1} av ${x.items.length}${it.multi ? ' · flera svar' : ''}`;
+    $('#qcard').classList.toggle('multi', !!it.multi);
+    $('#qhint').textContent = it.multi ? 'Klicka på alla meningar du hittar – klicka igen för att ångra. Tryck sedan på Kontrollera.' : 'Klicka på meningen i intervjun som svarar på frågan.';
+    if (it.multi) { $('#fb').innerHTML = `<div class="row"><button class="on" data-act="check" disabled>Kontrollera <span class="npick">(0 markerade)</span></button></div>`; }
+    $('#findx').querySelectorAll('.seg').forEach((s) => { if (it.multi) s.setAttribute('aria-pressed', 'false'); else s.removeAttribute('aria-pressed'); });
     answered = false;
     requestAnimationFrame(() => { const bar = $('#qcard .progress i'); if (bar) bar.style.width = `${((idx + 1) / x.items.length) * 100}%`; });
   }
@@ -310,6 +316,34 @@
       if (!ok) sg.classList.add('wrong');
       flyNote(x, it, hit);
       $('#fb').innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}"><b>${ok ? '✓ Rätt.' : 'Inte riktigt – rätt mening är markerad i grönt.'}</b> ${esc(it.why)} <span class="cat">Post-it i: ${esc(fieldName[it.cat])}</span></div><div class="row"><button class="on" data-act="next">${idx + 1 < x.items.length ? 'Nästa' : 'Se resultat'} <span aria-hidden="true">→</span></button></div>`;
+      $('#fb [data-act=next]').focus({ preventScroll: true });
+      return;
+    }
+    if (sg && !answered && x.find && x.items[idx].multi) {
+      const on = sg.classList.toggle('picked'); sg.setAttribute('aria-pressed', String(on));
+      const n = $('#findx').querySelectorAll('.picked').length;
+      const btn = $('#fb [data-act=check]'); btn.disabled = !n; btn.querySelector('.npick').textContent = `(${n} markerade)`;
+      return;
+    }
+    if (e.target.closest('[data-act=check]') && !answered) {
+      answered = true;
+      const it = x.items[idx], core = new Set(it.a), okset = new Set([...(it.ok || []), ...it.a]);
+      let found = 0, wrong = 0;
+      $('#findx').classList.add('answered');
+      $('#findx').querySelectorAll('.seg').forEach((s) => {
+        const id = s.dataset.s, p = s.classList.contains('picked');
+        s.setAttribute('aria-disabled', 'true'); s.removeAttribute('aria-pressed'); s.classList.remove('picked');
+        if (p && okset.has(id)) { s.classList.add('correct'); if (core.has(id)) found++; }
+        else if (p) { s.classList.add('wrong'); wrong++; }
+        else if (core.has(id)) s.classList.add('missed');
+      });
+      const full = found === core.size && !wrong; if (full) right++;
+      const head = full ? '✓ Alla hittade.' : `Du hittade ${found} av ${core.size}${wrong ? ` och markerade ${wrong} som inte passar` : ''}.`;
+      const missed = core.size - found;
+      const legend = full ? '' : ` <span class="legend">${[missed ? 'Streckat = missad' : '', wrong ? 'rött = passar inte' : ''].filter(Boolean).join(' · ')}</span>`;
+      $('#fb').innerHTML = `<div class="fb ${full ? 'right' : 'wrong'}"><b>${head}</b> ${esc(it.why)}${legend}</div><div class="row"><button class="on" data-act="next">${idx + 1 < x.items.length ? 'Nästa fråga' : 'Se resultat'} <span aria-hidden="true">→</span></button></div>`;
+      $('#qhint').hidden = true;
+      const qc = $('#qcard'); const r = qc.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) qc.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       $('#fb [data-act=next]').focus({ preventScroll: true });
       return;
     }

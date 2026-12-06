@@ -150,6 +150,8 @@ window.DPA = {
           { s: [['j17', 'Jag skulle vilja veta matchtiderna för hela säsongen redan i augusti.'], ['j18', 'Då kunde jag planera barnveckorna runt dem.'], ['j19', 'Och när jag inte kan borde det finnas en reservmålvakt som får veta det i god tid.'], ['j20', 'Sms funkar bäst för mig – chatten stänger jag av på barnveckorna.']] }
         ],
           items: [
+            { multi: true, q: 'Hitta alla meningar som skulle kunna passa i fältet Gör.', a: ['j3', 'j10', 'j11', 'j13', 'j20'], ok: ['j6'], cat: 'Gör', why: 'Gör handlar om beteenden: vad han faktiskt gör, även små saker som att lägga ifrån sig telefonen.' },
+            { multi: true, q: 'Hitta alla meningar som skulle kunna passa i fältet Hinder och frustrationer.', a: ['j1', 'j2', 'j4', 'j5', 'j9'], ok: ['j7', 'j12'], cat: 'Hinder och frustrationer', why: 'Allt som står i vägen eller skaver: hans egna förutsättningar, sena besked och andras kommentarer.' },
         { q: 'Var visar Jonas en negativ känsla kopplad till en händelse?', a: ['j8'], cat: 'Känner', why: 'Han beskriver hur han upplevde sig själv efter matchen. Känslan säger mer om vad som står på spel än själva missen.' },
         { q: 'Var finns en förutsättning i hans liv som styr när han över huvud taget kan spela?', a: ['j1'], cat: 'Hinder och frustrationer', why: 'Ingen kan ändra på den, så en lösning måste fungera med den.' },
         { q: 'Var tar Jonas på sig en uppgift som egentligen inte borde vara hans?', a: ['j13'], cat: 'Gör', why: 'En omväg han hittat på själv. Omvägar visar att systemet inte fungerar.' },
@@ -178,6 +180,8 @@ window.DPA = {
           { s: [['l17', 'Jag har pratat med två andra som också är nya i stan och vill börja spela.'], ['l18', 'Men jag vet inte riktigt vem man ska skicka dem till.']] }
         ],
           items: [
+            { multi: true, q: 'Hitta alla meningar som skulle kunna passa i fältet Gör.', a: ['l2', 'l3', 'l11', 'l12'], ok: ['l5', 'l17'], cat: 'Gör', why: 'Gör handlar om beteenden: hur hon letar, läser och frågar runt för att klara sig.' },
+            { multi: true, q: 'Hitta alla meningar som skulle kunna passa i fältet Hinder och frustrationer.', a: ['l2', 'l4', 'l10'], ok: ['l5', 'l6', 'l18'], cat: 'Hinder och frustrationer', why: 'Det som gör det svårt att komma in i laget: gamla webbsidor, oklara vägbeskrivningar och jargong.' },
             { q: 'Var visar Leila en känsla som hon inte visar utåt?', a: ['l7'], cat: 'Känner', why: 'Det hon säger och det hon känner går isär. Just glappet är intressant i en empatikarta.' },
             { q: 'Var finns ett hinder redan innan hon har hittat laget?', a: ['l2'], cat: 'Hinder och frustrationer', why: 'Det som borde vara ingången – webben – ger intrycket av att laget inte finns kvar.' },
             { q: 'Var uppstår ett praktiskt problem som ingen i laget har tänkt på?', a: ['l4', 'l5'], cat: 'Hinder och frustrationer', why: 'För den som varit med länge är ingången självklar. För en ny är den ett hinder.' },
@@ -206,6 +210,8 @@ window.DPA = {
           { s: [['k17', 'Det roligaste är när en ny spelare kommer tillbaka en andra gång.'], ['k18', 'Då vet jag att det var värt allt jobb.']] }
         ],
           items: [
+            { multi: true, q: 'Hitta alla meningar som skulle kunna passa i fältet Gör.', a: ['k1', 'k3', 'k4', 'k6', 'k9'], ok: ['k8'], cat: 'Gör', why: 'Gör handlar om beteenden: allt hon faktiskt gör för att laget ska bli av.' },
+            { multi: true, q: 'Hitta alla meningar som skulle kunna passa i fältet Tänker.', a: ['k11', 'k12', 'k13'], ok: ['k10'], cat: 'Tänker', why: 'Tänker rymmer antaganden, oro och sådant hon inte säger högt – här om hur de andra ser på henne.' },
             { q: 'Var visar Kim en negativ känsla som hon inte visade för laget?', a: ['k10'], cat: 'Känner', why: 'Utåt skrattade hon, inombords var hon nära att ge upp. Glappet är viktigt att fånga.' },
             { q: 'Var syns det att uppdraget påverkar livet utanför laget?', a: ['k7', 'k8'], cat: 'Hinder och frustrationer', why: 'Kostnaden sprider sig till familjen. Det gör problemet större än det ser ut.' },
             { q: 'Var beskriver hon ett eget verktyg hon använder?', a: ['k3'], cat: 'Gör', why: 'Ett hemmabygge som visar att det saknas något bättre – och vad det i så fall måste klara.' },

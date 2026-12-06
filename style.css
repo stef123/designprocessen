@@ -252,3 +252,11 @@ mark{background:light-dark(#fbe3da,#5a3a35);color:inherit;border-radius:3px;padd
 .qcard .row button.on{background:var(--cor);border-color:var(--cor);color:#fff}
 @media(max-width:760px){.qcard{position:static;scroll-margin-top:var(--toph,170px)}.iv .transcript.plain{max-height:55vh;overflow:auto}.persona{margin-left:8px}.pname{font-size:20px}.avatar{width:44px;height:44px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){.persona{transform:none}}
+
+/* Flera svar */
+.transcript.plain .seg.picked{padding:1px 3px;background:light-dark(#dfe5fb,#33437e);box-shadow:inset 0 -2px 0 var(--ind)}
+.transcript.plain .seg.missed{padding:1px 3px;outline:2px dashed var(--ok);outline-offset:-1px}
+.qcard.multi .qlabel{color:#ffd29a}
+.qcard .row button:disabled{opacity:.55;cursor:not-allowed}
+.qcard .npick{font-weight:500;opacity:.85}
+.qcard .legend{display:block;margin-top:6px;font-size:13px;color:#c9d3ee}
