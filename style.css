@@ -83,7 +83,7 @@ dialog h4{margin:14px 0 4px;font-size:15px;color:var(--ind)}
 /* ---------- Interaktion och rörelse ---------- */
 :root{--ease:cubic-bezier(.2,.8,.2,1);--fast:160ms;--mid:280ms}
 .brand{display:flex;align-items:center;gap:12px}
-.brand .logo{height:34px;width:auto;padding-right:12px;border-right:1px solid rgba(255,255,255,.35)}
+.brand .logo{height:40px;width:auto;padding-right:12px;border-right:1px solid rgba(255,255,255,.35)}
 .badge{display:inline-grid;place-items:center;min-width:34px;height:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12px;font-weight:700}
 .badge:empty{display:none}
 .tabs a[aria-current=page] .badge{background:var(--soft);color:var(--deep)}
@@ -181,3 +181,7 @@ mark{background:light-dark(#fbe3da,#5a3a35);color:inherit;border-radius:3px;padd
 .seg.wrong{background:light-dark(#fbe3da,#5a3a35);box-shadow:inset 0 -2px 0 var(--bad);color:var(--ink);animation:shake 360ms ease}
 .seg:disabled:not(.correct):not(.wrong){opacity:.6}
 .fb .cat{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:700;background:var(--soft);color:var(--ind)}
+
+.foot-logo{display:block;height:44px;width:auto;margin:0 auto 10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .foot-logo{content:url(img/university-west-logo-white.png)}}
+:root[data-theme=dark] .foot-logo{content:url(img/university-west-logo-white.png)}

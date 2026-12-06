@@ -24,4 +24,4 @@ Sidan är helt statisk. Studenternas övningsresultat sparas bara i deras egen w
 
 ## Logotyp
 
-Lägg Högskolan Västs logotyp som `img/hogskolan-vast-logo.svg` (vit eller ljus version, eftersom sidhuvudet är mörkt). Den visas då automatiskt i sidhuvudet. Saknas filen visas bara sidans namn.
+Högskolan Västs logotyp ligger i `img/`: den vita versionen (`university-west-logo-white.png`) visas i det mörka sidhuvudet, den blå (`university-west-logo-blue.png`) finns för ljusa bakgrunder.
