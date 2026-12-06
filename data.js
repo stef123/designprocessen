@@ -132,6 +132,42 @@ window.DPA = {
         { q: 'Stod ensam på fel plan förra året', a: 0, why: 'Det sa personen – och det är en bra ledtråd till en insikt.' },
         { q: 'Litar inte på informationen i chatten', a: 1, why: 'En rimlig tolkning av att hen dubbelkollar med lagledaren, men inte något hen sa. Den hör hemma i Tänker.' }
       ] },
+    { id: 'hitta', title: 'Hitta i intervjun', find: true,
+      intro: 'Tre korta intervjuer. Klicka på den mening i texten som svarar på frågan – det är så du hittar innehållet till empatikartan.',
+      texts: [
+        { who: 'Sara, har spelat i laget i fem år', lines: [
+          { q: 'Berätta om en vanlig matchvecka.' },
+          { s: [['s1', 'Oftast får vi matchtiden i lagchatten på söndagen.'], ['s2', 'Men det skrivs så mycket annat där att den lätt försvinner.'], ['s3', 'Jag blir ärligt talat ganska irriterad när jag måste scrolla bakåt i en halvtimme.'], ['s4', 'Så jag tar en skärmdump av matchtiden direkt när den kommer.']] },
+          { q: 'Hur känns det inför matchen?' },
+          { s: [['s5', 'Ibland undrar jag om jag har missat en ändring.'], ['s6', 'Det bästa vore om jag bara kunde se nästa match på ett ställe.']] }
+        ] },
+        { who: 'Ali, ny i laget', lines: [
+          { q: 'Hur var det att börja i laget?' },
+          { s: [['a1', 'Jag hittade laget via en kollega, inte via hemsidan.'], ['a2', 'Första träningen visste jag inte ens vilken plan vi skulle vara på.'], ['a3', 'Jag stod och väntade vid fel grind i tio minuter.'], ['a4', 'Det kändes lite pinsamt, alla andra verkade känna varandra.']] },
+          { q: 'Och sedan?' },
+          { s: [['a5', 'Jag tänkte faktiskt att jag inte skulle komma tillbaka.'], ['a6', 'Men en i laget sms:ade och frågade hur det gick, och då kom jag ändå.']] }
+        ] },
+        { who: 'Kim, lagledare', lines: [
+          { q: 'Hur planerar du inför en match?' },
+          { s: [['k1', 'Jag skickar ut en fråga i chatten på måndagen om vilka som kan spela.'], ['k2', 'Sedan får jag kanske fem svar, resten säger ingenting.'], ['k3', 'På torsdagen ringer jag runt till dem som inte svarat.'], ['k4', 'Det tar en hel kväll, och jag är helt slut efteråt.']] },
+          { q: 'Vad tänker du om det?' },
+          { s: [['k5', 'Jag är rädd att folk tröttnar på att jag tjatar.'], ['k6', 'Jag skulle vilja veta vilka som kommer utan att behöva jaga någon.']] }
+        ] }
+      ],
+      items: [
+        { text: 0, q: 'Var i texten känner Sara sig irriterad?', a: ['s3'], cat: 'Känner', why: 'Hon säger det rakt ut: ”ganska irriterad”. Känslor hör hemma i Känner.' },
+        { text: 0, q: 'Var beskriver Sara något hon gör för att lösa problemet?', a: ['s4'], cat: 'Gör', why: 'Skärmdumpen är en egen lösning – en omväg. Sådant hör hemma i Gör och visar att det finns ett behov.' },
+        { text: 0, q: 'Var finns en oro som Sara bär på?', a: ['s5'], cat: 'Tänker', why: 'Hon undrar om hon missat något. En oro eller ett tvivel hör hemma i Tänker.' },
+        { text: 0, q: 'Var uttrycker Sara ett behov?', a: ['s6'], cat: 'Behov och mål', why: 'Hon vill se nästa match på ett ställe. Ett behov att ringa in – men lägg märke till att hon beskriver vad, inte hur.' },
+        { text: 1, q: 'Var beskriver Ali en känsla?', a: ['a4'], cat: 'Känner', why: '”Pinsamt” är en känsla. Den förklarar varför första gången blev jobbig.' },
+        { text: 1, q: 'Var avslöjar Ali en tanke han inte sa till laget?', a: ['a5'], cat: 'Tänker', why: 'Han tänkte sluta men sa det inte. Sådant som inte sägs högt hör hemma i Tänker.' },
+        { text: 1, q: 'Var finns ett hinder för en ny spelare?', a: ['a2', 'a3'], cat: 'Hinder och frustrationer', why: 'Att inte veta vilken plan det är – och stå vid fel grind – är ett konkret hinder.' },
+        { text: 1, q: 'Var finns en insikt som skulle kunna bli en POV?', a: ['a6'], cat: 'Insikt', why: 'Det var ett personligt sms, inte information, som fick honom att komma tillbaka. Det överraskar och förklarar ett beteende.' },
+        { text: 2, q: 'Var beskriver Kim vad hon gör?', a: ['k1', 'k3'], cat: 'Gör', why: 'Att skicka frågor och ringa runt är beteenden. De hör hemma i Gör.' },
+        { text: 2, q: 'Var beskriver Kim en känsla?', a: ['k4'], cat: 'Känner', why: '”Helt slut” är en känsla – och visar vad problemet kostar henne.' },
+        { text: 2, q: 'Var finns en oro som Kim bär på?', a: ['k5'], cat: 'Tänker', why: 'Hon är rädd att folk tröttnar. En oro hör hemma i Tänker.' },
+        { text: 2, q: 'Var finns hindret i Kims planering?', a: ['k2'], cat: 'Hinder och frustrationer', why: 'De flesta svarar inte. Det är hindret som gör att hon måste ringa runt.' }
+      ] },
     { id: 'hmwnivå', title: 'Lagom HMW?', intro: 'En bra HMW-fråga öppnar för många idéer utan att peka ut en lösning.',
       options: ['För bred', 'Lagom', 'Lösning i frågan'], items: [
         { q: 'Hur skulle vi kunna göra laget bättre?', a: 0, why: 'Så brett att den inte ger någon riktning.' },

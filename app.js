@@ -191,6 +191,7 @@
       const nb = $('#exbox [data-act=goto]') || $('#exbox [data-act=again]'); nb && nb.focus({ preventScroll: true });
       return;
     }
+    if (x.find) return renderFind(x, it);
     const opts = x.choose ? it.choices : x.options;
     const ctx = x.context ? `<blockquote class="transcript">${x.context.map((l, i) => `<p><b>${i % 2 ? 'Spelaren' : 'Du'}:</b> ${esc(l)}</p>`).join('')}</blockquote>` : '';
     $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>${ctx}
@@ -202,12 +203,33 @@
     answered = false;
     requestAnimationFrame(() => { const bar = $('#exbox .progress i'); if (bar) bar.style.width = bar.dataset.w; });
   }
+  function renderFind(x, it) {
+    const t = x.texts[it.text];
+    const body = t.lines.map((l) => l.q ? `<p class="iq"><b>Du:</b> ${esc(l.q)}</p>` : `<p class="ia"><b>${esc(t.who.split(',')[0])}:</b> ${l.s.map(([id, s]) => `<button class="seg" data-s="${id}">${esc(s)}</button>`).join(' ')}</p>`).join('');
+    $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>
+      <div class="progress-row"><div class="progress" aria-hidden="true"><i style="width:${(Math.max(idx - 1, 0) / x.items.length) * 100}%" data-w="${(idx / x.items.length) * 100}%"></i></div><span class="pcount">${idx + 1} / ${x.items.length}</span></div>
+      <p class="q">${esc(it.q)}</p>
+      <div class="transcript find"><p class="who">Intervju ${it.text + 1} av ${x.texts.length}: ${esc(t.who)}</p>${body}</div>
+      <div id="fb" aria-live="polite"></div>`;
+    answered = false;
+    requestAnimationFrame(() => { const bar = $('#exbox .progress i'); if (bar) bar.style.width = bar.dataset.w; });
+  }
   $('#exlist').addEventListener('click', (e) => { const b = e.target.closest('[data-ex]'); if (b) { cur = b.dataset.ex; idx = 0; right = 0; renderList(); renderEx(); } });
   $('#exbox').addEventListener('click', (e) => {
     const x = D.exercises.find((q) => q.id === cur);
     if (e.target.closest('[data-act=again]')) { idx = 0; right = 0; return renderEx(); }
     const g = e.target.closest('[data-act=goto]'); if (g) { cur = g.dataset.ex; idx = 0; right = 0; renderList(); return renderEx(); }
     if (e.target.closest('[data-act=next]')) { idx++; return renderEx(); }
+    const sg = e.target.closest('[data-s]');
+    if (sg && !answered && x.find) {
+      answered = true;
+      const it = x.items[idx], ok = it.a.includes(sg.dataset.s); if (ok) right++;
+      $('#exbox').querySelectorAll('[data-s]').forEach((s) => { s.disabled = true; if (it.a.includes(s.dataset.s)) s.classList.add('correct'); });
+      if (!ok) sg.classList.add('wrong');
+      $('#fb').innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}"><b>${ok ? '✓ Rätt.' : 'Inte riktigt – rätt mening är markerad i grönt.'}</b> ${esc(it.why)} <span class="cat">Empatikartan: ${esc(it.cat)}</span></div><div class="row"><button class="on" data-act="next">${idx + 1 < x.items.length ? 'Nästa' : 'Se resultat'} <span aria-hidden="true">→</span></button></div>`;
+      $('#fb [data-act=next]').focus({ preventScroll: true });
+      return;
+    }
     const b = e.target.closest('[data-a]'); if (!b || answered) return;
     answered = true;
     const it = x.items[idx], ok = +b.dataset.a === it.a; if (ok) right++;
