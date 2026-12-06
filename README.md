@@ -1,6 +1,6 @@
 # Designprocessens anatomi
 
-Ett övningsverktyg om double diamond, design thinking och designmetoder för WDA102 Webbdesign. Samma upplägg som Webbsidans anatomi: Utforska, Metoder, Öva, Case och Ordlista.
+Ett övningsverktyg om double diamond, design thinking och designmetoder från Högskolan Väst, fritt att använda i alla kurser och utbildningar. Samma upplägg som Webbsidans anatomi: Utforska, Metoder, Öva, Case och Ordlista.
 
 ## Filer
 
