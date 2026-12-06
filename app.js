@@ -192,7 +192,8 @@
       return;
     }
     const opts = x.choose ? it.choices : x.options;
-    $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>
+    const ctx = x.context ? `<blockquote class="transcript">${x.context.map((l, i) => `<p><b>${i % 2 ? 'Spelaren' : 'Du'}:</b> ${esc(l)}</p>`).join('')}</blockquote>` : '';
+    $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>${ctx}
       <div class="progress-row"><div class="progress" aria-hidden="true"><i style="width:${(Math.max(idx - 1, 0) / x.items.length) * 100}%" data-w="${(idx / x.items.length) * 100}%"></i></div><span class="pcount">${idx + 1} / ${x.items.length}</span></div>
       <p class="q">${x.choose ? esc(it.q) + ': välj den bästa' : esc(it.q)}</p>
       <div class="answers ${x.choose ? 'col' : ''}">${opts.map((o, i) => `<button data-a="${i}"><kbd aria-hidden="true">${i + 1}</kbd>${esc(o)}</button>`).join('')}</div>

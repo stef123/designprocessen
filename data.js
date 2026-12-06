@@ -122,13 +122,15 @@ window.DPA = {
         { q: 'Behöver ett kontaktformulär', a: 1, why: 'Ett formulär är en lösning. Behovet kanske är att nå lagledaren.' },
         { q: 'Behöver veta vem som kommer på träningen', a: 0, why: 'Ett behov. Lösningen kan vara allt från en lista till en chatt.' }
       ] },
-    { id: 'citat', title: 'Citat eller tolkning?', intro: 'I empatikartans Säger hör bara det personen faktiskt sa hemma. Vilket är vilket?',
-      options: ['Citat', 'Tolkning'], items: [
-        { q: '”Jag kollar lagchatten varje kväll.”', a: 0, why: 'Personens egna ord.' },
-        { q: 'Är väldigt engagerad i laget', a: 1, why: 'Din slutsats. Den hör hemma i Tänker eller som anteckning.' },
-        { q: '”Förra året stod jag ensam på fel plan.”', a: 0, why: 'Ett ordagrant citat – och en bra ledtråd till en insikt.' },
-        { q: 'Tycker att det är stressigt med ändringar', a: 1, why: 'Rimlig tolkning, men inte vad personen sa.' },
-        { q: '”Jag orkar inte leta på hemsidan.”', a: 0, why: 'Personens egna ord.' }
+    { id: 'citat', title: 'Citat eller tolkning?', intro: 'Läs intervjuutdraget. Sa personen det här, eller är det din tolkning? I empatikartans Säger hör bara det personen faktiskt sa hemma.',
+      context: ['Hur får du veta när ni spelar?', 'Jag kollar lagchatten varje kväll. Hemsidan har jag inte varit inne på sedan i våras.', 'Har det strulat någon gång?', 'Ja, förra året stod jag ensam på fel plan. Sedan dess dubbelkollar jag alltid med lagledaren innan.'],
+      options: ['Hen sa det', 'Min tolkning'], items: [
+        { q: 'Kollar lagchatten varje kväll', a: 0, why: 'Det sa personen ordagrant. Det hör hemma i Säger.' },
+        { q: 'Är väldigt engagerad i laget', a: 1, why: 'Ingenstans i intervjun säger personen det. Det är din slutsats.' },
+        { q: 'Har inte varit inne på hemsidan sedan i våras', a: 0, why: 'Det sa personen. Ett bra citat att ha med.' },
+        { q: 'Tycker att hemsidan är dålig', a: 1, why: 'Personen sa bara att hen inte varit inne på den, inte varför. Varför hen inte gör det är något att fråga om.' },
+        { q: 'Stod ensam på fel plan förra året', a: 0, why: 'Det sa personen – och det är en bra ledtråd till en insikt.' },
+        { q: 'Litar inte på informationen i chatten', a: 1, why: 'En rimlig tolkning av att hen dubbelkollar med lagledaren, men inte något hen sa. Den hör hemma i Tänker.' }
       ] },
     { id: 'hmwnivå', title: 'Lagom HMW?', intro: 'En bra HMW-fråga öppnar för många idéer utan att peka ut en lösning.',
       options: ['För bred', 'Lagom', 'Lösning i frågan'], items: [
