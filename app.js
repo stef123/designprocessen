@@ -218,27 +218,32 @@
     answered = false;
     requestAnimationFrame(() => { const bar = $('#exbox .progress i'); if (bar) bar.style.width = bar.dataset.w; });
   }
+  const personaHTML = (who, label) => {
+    const [name, ...rest] = who.split(',').map((p) => p.trim());
+    let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360;
+    return `<div class="persona" style="--hue:${h}"><span class="avatar" aria-hidden="true">${esc(name[0])}</span><div class="pinfo"><span class="plabel">${esc(label)}</span><b class="pname">${esc(name)}</b><span class="pmeta">${esc(rest.join(', '))}</span></div></div>`;
+  };
   function renderFind(x, it) {
     const t = x.texts[it.text];
     const box = $('#findx');
+    const name = t.who.split(',')[0];
     if (!box || idx === 0 || box.dataset.t !== t.who) {
-      const body = t.lines.map((l) => l.q ? `<p class="iq"><b>Du:</b> ${esc(l.q)}</p>` : `<p class="ia"><b>${esc(t.who.split(',')[0])}:</b> ${l.s.map(([id, s]) => `<span class="seg" role="button" tabindex="0" data-s="${id}">${esc(s)}</span>`).join(' ')}</p>`).join('');
+      const body = t.lines.map((l) => l.q ? `<p class="iq"><b>Du:</b> ${esc(l.q)}</p>` : `<p class="ia"><b>${esc(name)}:</b> ${l.s.map(([id, s]) => `<span class="seg" role="button" tabindex="0" data-s="${id}">${esc(s)}</span>`).join(' ')}</p>`).join('');
       $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>
-        <div class="progress-row"><div class="progress" aria-hidden="true"><i style="width:0%"></i></div><span class="pcount"></span></div>
-        <p class="q" id="findq"></p>
-        <div class="transcript find plain" id="findx" data-t="${esc(t.who)}"><p class="who">${x.texts.length > 1 ? `Intervju ${it.text + 1} av ${x.texts.length}: ` : ''}${esc(t.who)}</p>${body}</div>
-        <div id="fb" aria-live="polite"></div>`;
+        <div class="qcard" id="qcard"><div class="qtop"><span class="qlabel" id="qlabel"></span><div class="progress" aria-hidden="true"><i style="width:0%"></i></div></div><p class="qtext" id="findq"></p><p class="qhint" id="qhint">Klicka på meningen i intervjun som svarar på frågan.</p><div id="fb" aria-live="polite"></div></div>
+        <div class="iv">${personaHTML(t.who, x.texts.length > 1 ? `Intervju ${it.text + 1} av ${x.texts.length}` : 'Intervju')}
+          <div class="transcript find plain" id="findx" data-t="${esc(t.who)}">${body}</div></div>`;
     } else {
-      $('#fb').innerHTML = '';
+      $('#fb').innerHTML = ''; $('#qhint').hidden = false;
       box.classList.remove('answered');
       box.querySelectorAll('.seg').forEach((s) => { s.removeAttribute('aria-disabled'); s.classList.remove('correct', 'wrong'); });
-      $('#findq').animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
-      const q = $('#findq'); if (q.getBoundingClientRect().top < 70) q.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      $('#qcard').animate([{ transform: 'scale(.985)', opacity: .6 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      const q = $('#qcard'); if (q.getBoundingClientRect().top < 0 || q.getBoundingClientRect().top > innerHeight * 0.6) q.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
     $('#findq').textContent = it.q;
-    $('#exbox .pcount').textContent = `${idx + 1} / ${x.items.length}`;
+    $('#qlabel').textContent = `Fråga ${idx + 1} av ${x.items.length}`;
     answered = false;
-    requestAnimationFrame(() => { const bar = $('#exbox .progress i'); if (bar) bar.style.width = `${(idx / x.items.length) * 100}%`; });
+    requestAnimationFrame(() => { const bar = $('#qcard .progress i'); if (bar) bar.style.width = `${((idx + 1) / x.items.length) * 100}%`; });
   }
   const FIELDS = [['sager', 'Säger'], ['tanker', 'Tänker'], ['gor', 'Gör'], ['kanner', 'Känner'], ['hinder', 'Hinder och frustrationer'], ['behov', 'Behov och mål']];
   const fieldName = Object.fromEntries(FIELDS);
@@ -314,7 +319,9 @@
       $('#findx')?.classList.add('answered');
       $('#exbox').querySelectorAll('[data-s]').forEach((s) => { s.disabled = true; s.setAttribute('aria-disabled', 'true'); if (it.a.includes(s.dataset.s)) s.classList.add('correct'); });
       if (!ok) sg.classList.add('wrong');
-      $('#fb').innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}"><b>${ok ? '✓ Rätt.' : 'Inte riktigt – rätt mening är markerad i grönt.'}</b> ${esc(it.why)} <span class="cat">Empatikartan: ${esc(it.cat)}</span></div><div class="row"><button class="on" data-act="next">${idx + 1 < x.items.length ? 'Nästa' : 'Se resultat'} <span aria-hidden="true">→</span></button></div>`;
+      $('#fb').innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}"><b>${ok ? '✓ Rätt.' : 'Inte riktigt – rätt mening är markerad i grönt.'}</b> ${esc(it.why)} <span class="cat">Empatikartan: ${esc(it.cat)}</span></div><div class="row"><button class="on" data-act="next">${idx + 1 < x.items.length ? 'Nästa fråga' : 'Se resultat'} <span aria-hidden="true">→</span></button></div>`;
+      const qh = $('#qhint'); if (qh) qh.hidden = true;
+      const qc = $('#qcard'); if (qc) { const r = qc.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) qc.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
       $('#fb [data-act=next]').focus({ preventScroll: true });
       return;
     }
@@ -355,5 +362,7 @@
   }
   $('#q').addEventListener('input', (e) => renderGloss(e.target.value));
 
+  const setTop = () => document.documentElement.style.setProperty('--toph', ($('.top')?.offsetHeight || 64) + 10 + 'px');
+  setTop(); addEventListener('resize', setTop);
   setModel('dd'); renderTemplates(); renderCards(); renderList(); renderEx(); renderGloss(); route();
 }
