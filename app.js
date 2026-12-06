@@ -156,6 +156,16 @@
 
   /* ---------- Öva ---------- */
   let cur = D.exercises[0].id, idx = 0, answered = false, right = 0;
+  const shuffle = (arr) => { const r = arr.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+  function prepare(x) {
+    if (!x.variants) return;
+    const opts = x.variants.map((v, i) => i).filter((i) => x.variants.length < 2 || i !== x.vi);
+    x.vi = opts[Math.floor(Math.random() * opts.length)];
+    const v = x.variants[x.vi];
+    x.texts = [{ who: v.who, lines: v.lines }];
+    x.items = shuffle(v.items).slice(0, x.pick).map((it) => ({ ...it, text: 0 }));
+  }
+  D.exercises.forEach(prepare);
   const scores = store.get('scores', {});
   function updateBadge() {
     const done = D.exercises.filter((x) => scores[x.id] === x.items.length).length;
@@ -172,7 +182,9 @@
     updateBadge();
   }
   function renderEx() {
-    const x = D.exercises.find((e) => e.id === cur), it = x.items[idx];
+    const x = D.exercises.find((e) => e.id === cur);
+    if (idx === 0 && x.variants) prepare(x);
+    const it = x.items[idx];
     if (!it) {
       const best = Math.max(scores[x.id] ?? 0, right), first = scores[x.id] == null;
       scores[x.id] = best; store.set('scores', scores); renderList();
@@ -209,12 +221,12 @@
   function renderFind(x, it) {
     const t = x.texts[it.text];
     const box = $('#findx');
-    if (!box || box.dataset.t !== String(it.text)) {
+    if (!box || idx === 0 || box.dataset.t !== t.who) {
       const body = t.lines.map((l) => l.q ? `<p class="iq"><b>Du:</b> ${esc(l.q)}</p>` : `<p class="ia"><b>${esc(t.who.split(',')[0])}:</b> ${l.s.map(([id, s]) => `<span class="seg" role="button" tabindex="0" data-s="${id}">${esc(s)}</span>`).join(' ')}</p>`).join('');
       $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>
         <div class="progress-row"><div class="progress" aria-hidden="true"><i style="width:0%"></i></div><span class="pcount"></span></div>
         <p class="q" id="findq"></p>
-        <div class="transcript find plain" id="findx" data-t="${it.text}"><p class="who">${x.texts.length > 1 ? `Intervju ${it.text + 1} av ${x.texts.length}: ` : ''}${esc(t.who)}</p>${body}</div>
+        <div class="transcript find plain" id="findx" data-t="${esc(t.who)}"><p class="who">${x.texts.length > 1 ? `Intervju ${it.text + 1} av ${x.texts.length}: ` : ''}${esc(t.who)}</p>${body}</div>
         <div id="fb" aria-live="polite"></div>`;
     } else {
       $('#fb').innerHTML = '';
