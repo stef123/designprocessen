@@ -23,7 +23,7 @@ a{color:var(--ind)}
 .view{display:none}.view.on{display:block}
 .band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
 .intro{padding-bottom:0}.lead{font-size:17px;color:var(--muted);max-width:68ch;margin:0}
-.fig{position:relative;width:100%;aspect-ratio:1920/900;min-height:260px}
+.fig{position:relative;width:100%;aspect-ratio:1920/900;min-height:260px;max-height:none}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .fig .half{cursor:pointer;transition:opacity .2s}.fig .half:hover{opacity:.85}
 .fig .chip{cursor:pointer}.fig .chip rect{transition:fill .2s}.fig .chip:hover rect,.fig .chip:focus rect{fill:var(--soft)}

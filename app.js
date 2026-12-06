@@ -1,5 +1,7 @@
 {
   const D = window.DPA;
+  const SEQ = ['lightning', 'antagande', 'intervju', 'ai-intervju', 'affinitet', 'empatikarta', 'persona', 'journey', 'pov', 'hmw', 'crazy8', 'scamper', 'kortsortering', 'sajtkarta', 'prioritering', 'skiss', 'pappersprototyp', 'femsek', 'anvandartest', 'heuristisk', 'andringslogg'];
+  D.methods.sort((x, y) => (SEQ.indexOf(x.id) + 1 || 99) - (SEQ.indexOf(y.id) + 1 || 99));
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const phaseName = { discover: 'Discover', define: 'Define', develop: 'Develop', deliver: 'Deliver', bridge: 'Define → Develop' };
@@ -43,6 +45,61 @@
     s += `<text x="${L - 14}" y="${cy + 10}" text-anchor="end" font-size="28" font-weight="700" fill="var(--ink)">Utmaning</text><text x="${R + 14}" y="${cy + 10}" font-size="28" font-weight="700" fill="var(--ink)">Lösning</text>`;
     fig.innerHTML = s + '</svg>';
     fig.querySelectorAll('svg text').forEach((t) => t.setAttribute('font-family', 'Inter, sans-serif'));
+  }
+  /* Metodkarta: metoderna inne i diamanterna */
+  const textW = (s, fs) => { const c = textW.c || (textW.c = document.createElement('canvas').getContext('2d')); c.font = `700 ${fs}px Inter, system-ui, sans-serif`; return c.measureText(s).width; };
+  let mapOrient = null;
+  const isVert = () => matchMedia('(max-width: 760px)').matches;
+  function drawMap() {
+    const vert = isVert(); mapOrient = vert ? 'v' : 'h';
+    const ids = ['discover', 'define', 'develop', 'deliver'], fills = ['var(--d1)', 'var(--d2)', 'var(--d3)', 'var(--d4)'];
+    const byPhase = (id) => D.methods.filter((m) => m.phase === id);
+    let s = '', W, H;
+    const chip = (m, cx, cy, w, h, fs) => `<g class="chip" data-method="${m.id}" tabindex="0" role="button" aria-label="Metod: ${esc(m.name)}"><rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="var(--bg)" stroke="var(--ind)" stroke-width="2.5"/><text x="${cx}" y="${cy + fs * 0.36}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--ink)">${esc(m.name)}</text></g>`;
+    if (!vert) {
+      W = 1920; H = 960;
+      const L = 70, R = 1850, P = (R - L) / 4, cy = 480, h = 380, fs = 24, ch = 50, pitch = 60, pad = 14, apexGap = 95;
+      ids.forEach((id, k) => {
+        const a = L + k * P, b = a + P, div = k % 2 === 0, ph = D.phases[k];
+        const pts = div ? `${a},${cy} ${b},${cy - h} ${b},${cy + h}` : `${a},${cy - h} ${b},${cy} ${a},${cy + h}`;
+        s += `<polygon class="half" data-phase="${id}" points="${pts}" fill="${fills[k]}" stroke="var(--bg)" stroke-width="6" tabindex="0" role="button" aria-label="${ph.name}"/>`;
+        s += `<text x="${(a + b) / 2}" y="${cy - h - 24}" text-anchor="middle" font-size="26" font-weight="700" fill="var(--muted)">${ph.mode}</text>`;
+        s += `<text x="${(a + b) / 2}" y="${cy + h + 50}" text-anchor="middle" font-size="36" font-weight="700" fill="var(--ink)">${ph.name}</text>`;
+        const list = byPhase(id).map((m) => ({ m, w: textW(m.name, fs) + 36 })).sort((x, y) => y.w - x.w);
+        const n = list.length, rows = [...Array(n).keys()].map((i) => (i - (n - 1) / 2) * pitch).sort((x, y) => Math.abs(x) - Math.abs(y) || x - y);
+        list.forEach((c, i) => {
+          const dy = rows[i], edge = Math.abs(dy) + ch / 2, narrow = P * edge / h;
+          let lo = a + pad, hi = b - pad;
+          if (div) lo = a + narrow + pad; else hi = b - narrow - pad;
+          if (k === 1) hi = Math.min(hi, b - apexGap); if (k === 2) lo = Math.max(lo, a + apexGap);
+          s += chip(c.m, (lo + hi) / 2, cy + dy, c.w, ch, fs);
+        });
+      });
+      const J = L + 2 * P;
+      s += `<g class="chip hmw" data-method="hmw" tabindex="0" role="button" aria-label="Metod: HMW"><rect x="${J - 62}" y="${cy - 28}" width="124" height="56" rx="28" fill="var(--ind)"/><text x="${J}" y="${cy + 9}" text-anchor="middle" font-size="26" font-weight="700" fill="var(--bg)">HMW</text></g>`;
+      s += `<text x="${L}" y="${cy - h - 24}" font-size="22" font-weight="700" fill="var(--muted)">Utmaning →</text><text x="${R}" y="${cy - h - 24}" text-anchor="end" font-size="22" font-weight="700" fill="var(--muted)">→ Lösning</text>`;
+    } else {
+      W = 900;
+      const T = 70, P = 600, cx = 450, h = 420, fs = 28, ch = 54, pitch = 64, pad = 18;
+      H = T + 4 * P + 70;
+      ids.forEach((id, k) => {
+        const a = T + k * P, b = a + P, div = k % 2 === 0, ph = D.phases[k];
+        const pts = div ? `${cx},${a} ${cx - h},${b} ${cx + h},${b}` : `${cx - h},${a} ${cx + h},${a} ${cx},${b}`;
+        s += `<polygon class="half" data-phase="${id}" points="${pts}" fill="${fills[k]}" stroke="var(--bg)" stroke-width="6" tabindex="0" role="button" aria-label="${ph.name}"/>`;
+        const ly = div ? a + 50 : b - 70;
+        s += `<text x="24" y="${ly}" font-size="38" font-weight="700" fill="var(--ink)">${ph.name}</text><text x="24" y="${ly + 36}" font-size="26" font-weight="700" fill="var(--muted)">${ph.mode}</text>`;
+        const list = byPhase(id).map((m) => ({ m, w: textW(m.name, fs) + 40 })).sort((x, y) => y.w - x.w);
+        list.forEach((c, i) => {
+          const y = div ? b - pad - ch / 2 - i * pitch : a + pad + ch / 2 + i * pitch;
+          s += chip(c.m, cx, y, c.w, ch, fs);
+        });
+      });
+      const J = T + 2 * P;
+      s += `<g class="chip hmw" data-method="hmw" tabindex="0" role="button" aria-label="Metod: HMW"><rect x="${cx - 70}" y="${J - 32}" width="140" height="64" rx="32" fill="var(--ind)"/><text x="${cx}" y="${J + 11}" text-anchor="middle" font-size="30" font-weight="700" fill="var(--bg)">HMW</text></g>`;
+      s += `<text x="${cx}" y="${T - 24}" text-anchor="middle" font-size="26" font-weight="700" fill="var(--muted)">Utmaning ↓</text><text x="${cx}" y="${H - 22}" text-anchor="middle" font-size="26" font-weight="700" fill="var(--muted)">↓ Lösning</text>`;
+    }
+    fig.style.aspectRatio = `${W}/${H}`;
+    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Double diamond med alla metoder placerade i sina faser">${s}</svg>`;
   }
   function markSelected(sel, attr, id) {
     fig.classList.add('has-sel');
@@ -90,7 +147,7 @@
     const dd = D.phases.find((p) => p.id === st.dd);
     const ms = st.methods.map((mid) => D.methods.find((m) => m.id === mid)).filter(Boolean)
       .map((m) => `<button class="mini" data-open="${m.id}">${esc(m.name)}</button>`).join(' ');
-    swapInfo(`<h2>${st.name}: ${esc(st.sv)}</h2><p>${esc(st.text)}</p><p><b>Motsvarar i double diamond:</b> ${dd.name} – ${esc(dd.short.toLowerCase())}.</p><p class="minis"><b>Metoder i kursen:</b> ${ms}</p>`);
+    swapInfo(`<h2>${st.name}: ${esc(st.sv)}</h2><p>${esc(st.text)}</p><p><b>Motsvarar i double diamond:</b> ${dd.name} – ${esc(dd.short.toLowerCase())}.</p><p class="minis"><b>Metoder:</b> ${ms}</p>`);
   }
   const leads = {
     dd: 'Fyra faser, två diamanter. Först hittar ni rätt problem, sedan rätt lösning. Klicka på en fas eller en metod.',
@@ -102,7 +159,8 @@
     fig.classList.remove('draw'); void fig.offsetWidth; fig.classList.add('draw');
     $('#models').querySelectorAll('button').forEach((b) => { const on = b.dataset.model === m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     $('#model-lead').textContent = leads[m];
-    if (m === 'dd') { drawDiamond(); showPhase('discover'); }
+    fig.style.aspectRatio = '';
+    if (m === 'dd') { drawMap(); showPhase('discover'); }
     else if (m === 'dt') { drawDT(); showDT('empathize'); }
     else { drawBoth(); showDT('empathize'); }
   }
@@ -405,6 +463,6 @@
   $('#q').addEventListener('input', (e) => renderGloss(e.target.value));
 
   const setTop = () => document.documentElement.style.setProperty('--toph', ($('.top')?.offsetHeight || 64) + 10 + 'px');
-  setTop(); addEventListener('resize', setTop);
+  setTop(); addEventListener('resize', () => { setTop(); if ($('#models [data-model=dd]').classList.contains('on') && mapOrient && (isVert() ? 'v' : 'h') !== mapOrient) { const sel = fig.querySelector('.half.sel'); drawMap(); if (sel) markSelected('.half', 'phase', sel.dataset.phase); } });
   setModel('dd'); renderTemplates(); renderCards(); renderList(); renderEx(); renderGloss(); route();
 }

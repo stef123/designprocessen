@@ -25,3 +25,10 @@ Sidan är helt statisk. Studenternas övningsresultat sparas bara i deras egen w
 ## Logotyp
 
 Högskolan Västs logotyp ligger i `img/`: den vita versionen (`university-west-logo-white.png`) visas i det mörka sidhuvudet, den blå (`university-west-logo-blue.png`) finns för ljusa bakgrunder.
+
+## Idébank – metoder att lägga till senare
+
+- Discover: kontextuell observation/skugga, enkät, konkurrentanalys, dagboksstudie, intressentkarta
+- Define: jobs to be done, 5 varför, problemträd
+- Develop: brainwriting (6-3-5), worst possible idea, storyboard, moodboard
+- Deliver: wireframe → klickbar prototyp, A/B-test, tillgänglighetsgranskning
