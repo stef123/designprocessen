@@ -183,15 +183,18 @@
       $('#exbox').innerHTML = `<div class="result ${full ? 'full' : ''}">
         <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar" style="stroke-dasharray:${C};--off:${C * (1 - pct)}px;stroke-dashoffset:${C}px"/></svg>
         <div class="res-text"><h2>${esc(x.title)}</h2><p class="q"><span class="count" data-to="${right}">0</span> av ${n} rätt</p><p>${msg}${!first && best > right ? ` Ditt bästa: ${best} av ${n}.` : ''}</p>
+        ${x.map ? `<p><b>Nu är kartan fylld.</b> Vilket behov skulle du ringa in som grund för en POV?${x.items.some((i) => i.miss) ? ' Streckade lappar är de du missade.' : ''}</p>` : ''}
         <div class="row"><button data-act="again">Gör om</button>${next ? `<button class="on" data-act="goto" data-ex="${next.id}">Nästa övning: ${esc(next.title)}</button>` : ''}</div></div></div>`;
       const cnt = $('#exbox .count'); let k = 0;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce) cnt.textContent = right; else { const t = setInterval(() => { cnt.textContent = Math.min(++k, right); if (k >= right) clearInterval(t); }, 90); }
+      if (x.map) $('#exbox').insertAdjacentHTML('beforeend', `<div class="emap done">${mapHTML(x, x.items.length)}</div>`);
       requestAnimationFrame(() => requestAnimationFrame(() => { const bar = $('#exbox .ring .bar'); if (bar) bar.style.strokeDashoffset = 'var(--off)'; }));
       const nb = $('#exbox [data-act=goto]') || $('#exbox [data-act=again]'); nb && nb.focus({ preventScroll: true });
       return;
     }
     if (x.find) return renderFind(x, it);
+    if (x.map) return renderMap(x, it);
     const opts = x.choose ? it.choices : x.options;
     const ctx = x.context ? `<blockquote class="transcript">${x.context.map((l, i) => `<p><b>${i % 2 ? 'Spelaren' : 'Du'}:</b> ${esc(l)}</p>`).join('')}</blockquote>` : '';
     $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>${ctx}
@@ -214,13 +217,74 @@
     answered = false;
     requestAnimationFrame(() => { const bar = $('#exbox .progress i'); if (bar) bar.style.width = bar.dataset.w; });
   }
+  const FIELDS = [['sager', 'Säger'], ['tanker', 'Tänker'], ['gor', 'Gör'], ['kanner', 'Känner'], ['hinder', 'Hinder och frustrationer'], ['behov', 'Behov och mål']];
+  const fieldName = Object.fromEntries(FIELDS);
+  const noteHTML = (it, i, extra = '') => `<li class="note n-${it.cat}${it.miss ? ' miss' : ''}${extra}" style="--r:${((i * 37) % 7) - 3}deg" data-n="${i}">${esc(it.note)}</li>`;
+  function mapHTML(x, upto) {
+    const cell = ([k, label]) => `<div class="cell c-${k}" data-cell="${k}"><h4>${label}</h4><ul>${x.items.slice(0, upto).map((it, i) => it.cat === k ? noteHTML(it, i) : '').join('')}</ul></div>`;
+    return `<div class="quad">${FIELDS.slice(0, 4).map(cell).join('')}<div class="who-dot" aria-hidden="true">${esc(x.person)}</div></div><div class="pair">${FIELDS.slice(4).map(cell).join('')}</div>`;
+  }
+  function renderMap(x, it) {
+    const t = x.text, coded = {};
+    x.items.slice(0, idx).forEach((p) => p.a.forEach((s) => { coded[s] = p.cat; }));
+    const fresh = !$('#mapx');
+    if (fresh) {
+      const body = t.lines.map((l) => l.q ? `<p class="iq"><b>Du:</b> ${esc(l.q)}</p>` : `<p class="ia"><b>${esc(x.person)}:</b> ${l.s.map(([id, s]) => `<button class="seg${coded[id] ? ' coded k-' + coded[id] : ''}" data-s="${id}">${esc(s)}</button>`).join(' ')}</p>`).join('');
+      $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>
+        <div class="progress-row"><div class="progress" aria-hidden="true"><i style="width:0%"></i></div><span class="pcount"></span></div>
+        <div id="mapx" class="mapx">
+          <div class="transcript find"><p class="who">${esc(t.who)}</p>${body}</div>
+          <div class="side"><p class="q" id="mapq"></p><div class="emap" aria-label="Empatikarta">${mapHTML(x, idx)}</div><div id="fb" aria-live="polite"></div></div>
+        </div>`;
+    } else {
+      $('#fb').innerHTML = '';
+      $('#exbox').querySelectorAll('.seg').forEach((s) => { s.disabled = false; s.classList.remove('correct', 'wrong'); });
+    }
+    $('#mapq').textContent = it.q;
+    $('#exbox .pcount').textContent = `${idx + 1} / ${x.items.length}`;
+    answered = false;
+    requestAnimationFrame(() => { const bar = $('#exbox .progress i'); if (bar) bar.style.width = `${(idx / x.items.length) * 100}%`; });
+    if (!fresh) $('#mapq').animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+  }
+  function flyNote(x, it, from) {
+    const ul = $(`#mapx [data-cell="${it.cat}"] ul`);
+    ul.insertAdjacentHTML('beforeend', noteHTML(it, idx, ' landing'));
+    const el = ul.lastElementChild;
+    const cell = el.closest('.cell');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const done = () => { el.classList.remove('landing'); cell.animate([{ boxShadow: '0 0 0 0 var(--glow)' }, { boxShadow: '0 0 0 6px transparent' }], { duration: 500, easing: 'ease-out' }); };
+    const a = from.getBoundingClientRect(), b = el.getBoundingClientRect();
+    const onScreen = b.top < innerHeight && b.bottom > 0 && a.top < innerHeight && a.bottom > 0;
+    if (reduce || !onScreen) { el.animate([{ opacity: 0, transform: 'rotate(var(--r)) scale(.8)' }, { opacity: 1, transform: 'rotate(var(--r))' }], { duration: reduce ? 1 : 300, easing: 'ease-out' }).finished.then(done); return; }
+    const fly = el.cloneNode(true); fly.classList.remove('landing'); fly.classList.add('flying');
+    Object.assign(fly.style, { left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px' });
+    document.body.appendChild(fly);
+    const dx = a.left + a.width / 2 - (b.left + b.width / 2), dy = a.top + a.height / 2 - (b.top + b.height / 2);
+    fly.animate([
+      { transform: `translate(${dx}px,${dy}px) scale(.35) rotate(0deg)`, opacity: 0.2 },
+      { transform: `translate(${dx * 0.45}px,${dy * 0.45 - 40}px) scale(1.1) rotate(-6deg)`, opacity: 1, offset: 0.55 },
+      { transform: `translate(0,0) scale(1) rotate(var(--r))`, opacity: 1 }
+    ], { duration: 720, easing: 'cubic-bezier(.3,.7,.2,1)' }).finished.then(() => { fly.remove(); done(); });
+  }
   $('#exlist').addEventListener('click', (e) => { const b = e.target.closest('[data-ex]'); if (b) { cur = b.dataset.ex; idx = 0; right = 0; renderList(); renderEx(); } });
   $('#exbox').addEventListener('click', (e) => {
     const x = D.exercises.find((q) => q.id === cur);
-    if (e.target.closest('[data-act=again]')) { idx = 0; right = 0; return renderEx(); }
+    if (e.target.closest('[data-act=again]')) { idx = 0; right = 0; x.items.forEach((i) => delete i.miss); return renderEx(); }
     const g = e.target.closest('[data-act=goto]'); if (g) { cur = g.dataset.ex; idx = 0; right = 0; renderList(); return renderEx(); }
     if (e.target.closest('[data-act=next]')) { idx++; return renderEx(); }
     const sg = e.target.closest('[data-s]');
+    if (sg && !answered && x.map) {
+      answered = true;
+      const it = x.items[idx], ok = it.a.includes(sg.dataset.s); if (ok) right++;
+      it.miss = !ok;
+      let hit = sg;
+      $('#exbox').querySelectorAll('.seg').forEach((s) => { s.disabled = true; if (it.a.includes(s.dataset.s)) { s.classList.add('correct', 'coded', 'k-' + it.cat); hit = ok ? sg : s; } });
+      if (!ok) sg.classList.add('wrong');
+      flyNote(x, it, hit);
+      $('#fb').innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}"><b>${ok ? '✓ Rätt.' : 'Inte riktigt – rätt mening är markerad i grönt.'}</b> ${esc(it.why)} <span class="cat">Post-it i: ${esc(fieldName[it.cat])}</span></div><div class="row"><button class="on" data-act="next">${idx + 1 < x.items.length ? 'Nästa' : 'Se resultat'} <span aria-hidden="true">→</span></button></div>`;
+      $('#fb [data-act=next]').focus({ preventScroll: true });
+      return;
+    }
     if (sg && !answered && x.find) {
       answered = true;
       const it = x.items[idx], ok = it.a.includes(sg.dataset.s); if (ok) right++;

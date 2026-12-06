@@ -168,6 +168,36 @@ window.DPA = {
         { text: 2, q: 'Var finns en oro som Kim bär på?', a: ['k5'], cat: 'Tänker', why: 'Hon är rädd att folk tröttnar. En oro hör hemma i Tänker.' },
         { text: 2, q: 'Var finns hindret i Kims planering?', a: ['k2'], cat: 'Hinder och frustrationer', why: 'De flesta svarar inte. Det är hindret som gör att hon måste ringa runt.' }
       ] },
+    { id: 'karta', title: 'Fyll empatikartan', map: true, person: 'Maja',
+      intro: 'En längre intervju med Maja. Klicka på meningen som svarar på frågan – insikten hamnar som en post-it på empatikartan.',
+      text: { who: 'Maja, 34, har spelat i laget i två år', lines: [
+        { q: 'Kan du berätta lite om dig och laget?' },
+        { s: [['m1', 'Jag jobbar som sjuksköterska, så jag har skift och vet sällan mitt schema mer än två veckor framåt.'], ['m2', 'Jag började i laget för två år sedan för att få röra på mig och träffa folk utanför jobbet.'], ['m3', 'Det är ärligt talat veckans höjdpunkt när det funkar.']] },
+        { q: 'Hur får du reda på när ni ska spela?' },
+        { s: [['m4', 'Det kommer i lagchatten, men där skrivs det om allt möjligt.'], ['m5', 'Jag brukar söka på ordet ”match” i chatten och hoppas att det senaste svaret är rätt.'], ['m6', 'Hemsidan kollar jag aldrig, den känns som att den uppdaterades senast 2019.'], ['m7', 'En gång stod jag ensam i en hall i Trollhättan medan alla andra var i Vänersborg.']] },
+        { q: 'Hur kändes det?' },
+        { s: [['m8', 'Jag kände mig så dum, och lite arg faktiskt.'], ['m9', 'Ingen märkte att jag saknades förrän matchen redan hade börjat.'], ['m10', 'Sedan dess dubbelkollar jag alltid med Kim innan jag åker.']] },
+        { q: 'Hur gör du när du inte kan komma?' },
+        { s: [['m11', 'Jag skriver i chatten, men det drunknar bland alla andra meddelanden.'], ['m12', 'Då får jag dåligt samvete, för jag vet att Kim får jaga folk.'], ['m13', 'Jag skulle vilja kunna säga ja eller nej med ett klick, direkt när jag fått mitt schema.']] },
+        { q: 'Vad betyder laget för dig?' },
+        { s: [['m14', 'Det är inte matcherna jag skulle sakna mest, det är snacket efteråt.'], ['m15', 'Vi går ofta och fikar, och det är där jag har lärt känna folk.'], ['m16', 'Fast när jag har missat några matcher i rad känns det som att jag tappar kontakten.'], ['m17', 'Då funderar jag på om jag ens hör hemma i laget längre.']] },
+        { q: 'Om du fick önska något?' },
+        { s: [['m18', 'Att jag kunde se nästa match och vilka som kommer, på ett ställe.'], ['m19', 'Och att det märks att man är saknad när man inte är där.'], ['m20', 'Jag vill inte ha en till app, jag har redan för många.']] }
+      ] },
+      items: [
+        { q: 'Vilket citat visar tydligast hur mycket laget betyder för Maja?', a: ['m3'], cat: 'sager', note: '”Det är veckans höjdpunkt när det funkar.”', why: 'Säger-fältet är för ordagranna citat. Det här visar att något står på spel – inte bara logistik.' },
+        { q: 'Var beskriver Maja hur hon själv tar reda på matchtiden?', a: ['m5'], cat: 'gor', note: 'Söker på ”match” i chatten', why: 'Ett beteende och en omväg. Omvägar avslöjar att något inte fungerar.' },
+        { q: 'Var beskriver Maja hur hon kände sig i fel hall?', a: ['m8'], cat: 'kanner', note: 'Kände sig dum och arg', why: 'Hon sätter själv ord på känslan. Det hör hemma i Känner.' },
+        { q: 'Var finns ett hinder som gör planeringen svår just för henne?', a: ['m1'], cat: 'hinder', note: 'Skiftschema – vet bara två veckor framåt', why: 'Det är en förutsättning hon inte kan ändra på. Lösningen måste fungera med den.' },
+        { q: 'Var avslöjar hon vad hon tycker om hemsidan?', a: ['m6'], cat: 'tanker', note: 'Hemsidan känns övergiven', why: 'En uppfattning, inte ett faktum. Sådant hör hemma i Tänker – och förklarar varför hon inte använder den.' },
+        { q: 'Var finns en vana hon har skaffat sig efter en dålig erfarenhet?', a: ['m10'], cat: 'gor', note: 'Dubbelkollar med Kim innan hon åker', why: 'Ett nytt beteende som kostar både henne och Kim tid. Hamnar i Gör.' },
+        { q: 'Var står det varför hennes återbud inte når fram?', a: ['m11'], cat: 'hinder', note: 'Återbud drunknar i chatten', why: 'Kanalen fungerar inte för just den uppgiften. Ett tydligt hinder.' },
+        { q: 'Var känner Maja skuld?', a: ['m12'], cat: 'kanner', note: 'Dåligt samvete när hon lämnar återbud', why: 'Skuld är en känsla – och den handlar om relationen till Kim, inte om tekniken.' },
+        { q: 'Var uttrycker hon ett behov kring att svara på kallelser?', a: ['m13'], cat: 'behov', note: 'Svara ja eller nej snabbt när schemat kommer', why: 'Hon beskriver vad hon vill kunna göra. Lägg märke till att det hänger ihop med hindret om skiftschemat.' },
+        { q: 'Var finns ett tvivel hon bär på?', a: ['m17'], cat: 'tanker', note: 'Hör jag ens hemma i laget?', why: 'Något hon funderar på men knappast säger till laget. Typiskt för Tänker.' },
+        { q: 'Var finns behovet som säger mest om varför hon spelar?', a: ['m19'], cat: 'behov', note: 'Märka att hon är saknad', why: 'Det handlar om att höra till, inte om matchtider. Ett behov som kan bära en stark POV.' },
+        { q: 'Vilket citat sätter ord på vad hon vill slippa?', a: ['m20'], cat: 'sager', note: '”Jag vill inte ha en till app.”', why: 'Ett ordagrant citat som blir en viktig ram för lösningen.' }
+      ] },
     { id: 'hmwnivå', title: 'Lagom HMW?', intro: 'En bra HMW-fråga öppnar för många idéer utan att peka ut en lösning.',
       options: ['För bred', 'Lagom', 'Lösning i frågan'], items: [
         { q: 'Hur skulle vi kunna göra laget bättre?', a: 0, why: 'Så brett att den inte ger någon riktning.' },

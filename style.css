@@ -185,3 +185,32 @@ mark{background:light-dark(#fbe3da,#5a3a35);color:inherit;border-radius:3px;padd
 .foot-logo{display:block;height:44px;width:auto;margin:0 auto 10px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .foot-logo{content:url(img/university-west-logo-white.png)}}
 :root[data-theme=dark] .foot-logo{content:url(img/university-west-logo-white.png)}
+
+/* ---------- Fyll empatikartan ---------- */
+.mapx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start;margin-top:8px}
+.mapx .transcript{max-height:calc(100vh - 110px);overflow:auto;margin:0;overscroll-behavior:contain;position:sticky;top:84px}
+.mapx .side{position:sticky;top:84px;display:flex;flex-direction:column;gap:10px}
+.mapx .side .q{margin:0}
+.mapx #fb .fb{margin:0}.mapx #fb .row{margin-top:8px}
+@media(max-width:1180px){.mapx{grid-template-columns:1fr}.mapx .side{display:contents}.mapx .transcript{position:static;max-height:50vh}
+  .mapx #mapq{order:0}.mapx .transcript{order:1}.mapx #fb{order:2}.mapx .emap{order:3}}
+.emap{--glow:light-dark(rgba(61,79,160,.35),rgba(174,187,234,.35));display:grid;gap:8px}
+.emap.done{margin-top:20px}
+.quad{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 8px 10px;min-height:104px}
+.cell h4{margin:0 0 6px;font:700 12px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.c-tanker h4,.c-kanner h4{text-align:right}
+.c-gor,.c-kanner{display:flex;flex-direction:column-reverse}
+.c-gor h4,.c-kanner h4{margin:6px 0 0}
+.cell ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.c-tanker ul,.c-kanner ul{justify-content:flex-end}
+.who-dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font:700 14px 'Space Grotesk',sans-serif;border:4px solid var(--soft);pointer-events:none}
+.note{width:min(108px,100%);min-height:54px;padding:6px 8px;font-size:12px;line-height:1.3;color:#2a2416;border-radius:2px;transform:rotate(var(--r));box-shadow:0 1px 1px rgba(0,0,0,.12),0 4px 8px -2px rgba(0,0,0,.22);background:var(--pi)}
+.note.miss{outline:2px dashed rgba(0,0,0,.25);outline-offset:-4px}
+.note.landing{visibility:hidden}
+.note.flying{position:fixed;z-index:50;margin:0;pointer-events:none;list-style:none;transform-origin:center}
+.n-sager{--pi:#fde68a}.n-tanker{--pi:#c7d2fe}.n-gor{--pi:#a7f3d0}.n-kanner{--pi:#fbcfe8}.n-hinder{--pi:#fdba74}.n-behov{--pi:#bae6fd}
+.seg.coded:not(.correct):not(.wrong){box-shadow:inset 0 -3px 0 var(--k)}
+.k-sager{--k:#e3b52b}.k-tanker{--k:#7c8cf0}.k-gor{--k:#2fb383}.k-kanner{--k:#e872b0}.k-hinder{--k:#f08a3c}.k-behov{--k:#3aa6dd}
+@media(max-width:520px){.note{width:100%;min-height:0;font-size:12px}.cell{min-height:96px}.who-dot{width:52px;height:52px;font-size:12px}}
