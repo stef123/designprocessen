@@ -205,12 +205,45 @@
   $('#filters').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { filter = b.dataset.f; renderCards(); } });
   $('#cards').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) openCard(b.dataset.open); });
   $('#card-dialog').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+  const phaseMeta = { discover: ['d1', 'Divergera'], define: ['d2', 'Konvergera'], bridge: ['br', 'Bron mellan diamanterna'], develop: ['d3', 'Divergera'], deliver: ['d4', 'Konvergera'] };
+  function dialogHTML(m) {
+    const [tone, mode] = phaseMeta[m.phase] || ['d1', ''];
+    const dt = D.dtSteps.filter((s) => s.methods.includes(m.id)).map((s) => s.name).join(', ');
+    const i = D.methods.indexOf(m), prev = D.methods[i - 1], next = D.methods[i + 1];
+    const tpls = D.templates.filter((t) => t.method === m.id)
+      .map((t) => `<a class="md-tpl" href="mallar/${t.slug}.pdf" download><span aria-hidden="true">↓</span> ${esc(t.name)} <small>PDF</small></a>`).join('');
+    return `<header class="md-head t-${tone}">
+        <div class="md-meta"><span class="md-phase">${phaseName[m.phase]}</span><span class="md-mode">${mode}</span>${dt ? `<span class="md-dt">Design thinking: ${esc(dt)}</span>` : ''}</div>
+        <h2 id="md-title">${esc(m.name)}</h2>
+        <p class="md-why">${esc(m.why)}</p>
+        <form method="dialog"><button class="md-x" aria-label="Stäng">×</button></form>
+      </header>
+      <div class="md-body">
+        <section class="md-steps"><h3>Så här gör du</h3><ol>${m.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></section>
+        <div class="md-side">
+          <section class="md-done"><h3><span aria-hidden="true">✓</span> Klart när</h3><p>${esc(m.done)}</p></section>
+          <section class="md-pit"><h3><span aria-hidden="true">!</span> Vanliga misstag</h3><ul>${m.mistakes.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>
+        </div>
+        <section class="md-ex"><h3>Exempel från korpenlaget</h3>
+          <div class="md-pair"><div class="md-w"><b><span aria-hidden="true">✗</span> Svagt</b><p>${esc(m.weak)}</p></div><div class="md-g"><b><span aria-hidden="true">✓</span> Bättre</b><p>${esc(m.good)}</p></div></div>
+        </section>
+        ${tpls ? `<section class="md-tpls"><h3>Mall att skriva ut</h3><div class="row">${tpls}</div></section>` : ''}
+      </div>
+      <footer class="md-foot">
+        ${prev ? `<button class="md-nav" data-open="${prev.id}"><span aria-hidden="true">←</span> ${esc(prev.name)}</button>` : '<span></span>'}
+        ${next ? `<button class="md-nav" data-open="${next.id}">${esc(next.name)} <span aria-hidden="true">→</span></button>` : '<span></span>'}
+      </footer>`;
+  }
   function openCard(id) {
     const m = D.methods.find((x) => x.id === id); if (!m) return;
-    $('#dialog-body').innerHTML = cardHTML(m, true);
     const d = $('#card-dialog');
-    try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+    $('#dialog-body').innerHTML = dialogHTML(m);
+    d.setAttribute('aria-labelledby', 'md-title');
+    d.scrollTop = 0;
+    if (!d.open) { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
+    else d.querySelector('.md-head').animate([{ opacity: .4 }, { opacity: 1 }], { duration: 200 });
   }
+  $('#dialog-body').addEventListener('click', (e) => { const b = e.target.closest('.md-nav'); if (b) openCard(b.dataset.open); });
 
   /* ---------- Öva ---------- */
   let cur = D.exercises[0].id, idx = 0, answered = false, right = 0;
