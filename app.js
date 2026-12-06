@@ -208,14 +208,25 @@
   }
   function renderFind(x, it) {
     const t = x.texts[it.text];
-    const body = t.lines.map((l) => l.q ? `<p class="iq"><b>Du:</b> ${esc(l.q)}</p>` : `<p class="ia"><b>${esc(t.who.split(',')[0])}:</b> ${l.s.map(([id, s]) => `<button class="seg" data-s="${id}">${esc(s)}</button>`).join(' ')}</p>`).join('');
-    $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>
-      <div class="progress-row"><div class="progress" aria-hidden="true"><i style="width:${(Math.max(idx - 1, 0) / x.items.length) * 100}%" data-w="${(idx / x.items.length) * 100}%"></i></div><span class="pcount">${idx + 1} / ${x.items.length}</span></div>
-      <p class="q">${esc(it.q)}</p>
-      <div class="transcript find"><p class="who">Intervju ${it.text + 1} av ${x.texts.length}: ${esc(t.who)}</p>${body}</div>
-      <div id="fb" aria-live="polite"></div>`;
+    const box = $('#findx');
+    if (!box || box.dataset.t !== String(it.text)) {
+      const body = t.lines.map((l) => l.q ? `<p class="iq"><b>Du:</b> ${esc(l.q)}</p>` : `<p class="ia"><b>${esc(t.who.split(',')[0])}:</b> ${l.s.map(([id, s]) => `<span class="seg" role="button" tabindex="0" data-s="${id}">${esc(s)}</span>`).join(' ')}</p>`).join('');
+      $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>
+        <div class="progress-row"><div class="progress" aria-hidden="true"><i style="width:0%"></i></div><span class="pcount"></span></div>
+        <p class="q" id="findq"></p>
+        <div class="transcript find plain" id="findx" data-t="${it.text}"><p class="who">${x.texts.length > 1 ? `Intervju ${it.text + 1} av ${x.texts.length}: ` : ''}${esc(t.who)}</p>${body}</div>
+        <div id="fb" aria-live="polite"></div>`;
+    } else {
+      $('#fb').innerHTML = '';
+      box.classList.remove('answered');
+      box.querySelectorAll('.seg').forEach((s) => { s.removeAttribute('aria-disabled'); s.classList.remove('correct', 'wrong'); });
+      $('#findq').animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+      const q = $('#findq'); if (q.getBoundingClientRect().top < 70) q.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+    $('#findq').textContent = it.q;
+    $('#exbox .pcount').textContent = `${idx + 1} / ${x.items.length}`;
     answered = false;
-    requestAnimationFrame(() => { const bar = $('#exbox .progress i'); if (bar) bar.style.width = bar.dataset.w; });
+    requestAnimationFrame(() => { const bar = $('#exbox .progress i'); if (bar) bar.style.width = `${(idx / x.items.length) * 100}%`; });
   }
   const FIELDS = [['sager', 'Säger'], ['tanker', 'Tänker'], ['gor', 'Gör'], ['kanner', 'Känner'], ['hinder', 'Hinder och frustrationer'], ['behov', 'Behov och mål']];
   const fieldName = Object.fromEntries(FIELDS);
@@ -288,7 +299,8 @@
     if (sg && !answered && x.find) {
       answered = true;
       const it = x.items[idx], ok = it.a.includes(sg.dataset.s); if (ok) right++;
-      $('#exbox').querySelectorAll('[data-s]').forEach((s) => { s.disabled = true; if (it.a.includes(s.dataset.s)) s.classList.add('correct'); });
+      $('#findx')?.classList.add('answered');
+      $('#exbox').querySelectorAll('[data-s]').forEach((s) => { s.disabled = true; s.setAttribute('aria-disabled', 'true'); if (it.a.includes(s.dataset.s)) s.classList.add('correct'); });
       if (!ok) sg.classList.add('wrong');
       $('#fb').innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}"><b>${ok ? '✓ Rätt.' : 'Inte riktigt – rätt mening är markerad i grönt.'}</b> ${esc(it.why)} <span class="cat">Empatikartan: ${esc(it.cat)}</span></div><div class="row"><button class="on" data-act="next">${idx + 1 < x.items.length ? 'Nästa' : 'Se resultat'} <span aria-hidden="true">→</span></button></div>`;
       $('#fb [data-act=next]').focus({ preventScroll: true });
@@ -304,6 +316,7 @@
     $('#fb [data-act=next]').focus({ preventScroll: true });
   });
 
+  $('#exbox').addEventListener('keydown', (e) => { const s = e.target.closest('span.seg'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); s.click(); } });
   document.addEventListener('keydown', (e) => {
     if (!$('#view-ova').classList.contains('on') || e.altKey || e.ctrlKey || e.metaKey) return;
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) || $('#card-dialog').open) return;

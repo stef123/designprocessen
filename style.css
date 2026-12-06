@@ -214,3 +214,14 @@ mark{background:light-dark(#fbe3da,#5a3a35);color:inherit;border-radius:3px;padd
 .seg.coded:not(.correct):not(.wrong){box-shadow:inset 0 -3px 0 var(--k)}
 .k-sager{--k:#e3b52b}.k-tanker{--k:#7c8cf0}.k-gor{--k:#2fb383}.k-kanner{--k:#e872b0}.k-hinder{--k:#f08a3c}.k-behov{--k:#3aa6dd}
 @media(max-width:520px){.note{width:100%;min-height:0;font-size:12px}.cell{min-height:96px}.who-dot{width:52px;height:52px;font-size:12px}}
+
+/* Hitta i intervjun: löptext utan synliga meningsgränser */
+.transcript.plain{max-height:min(60vh,560px);overflow:auto;overscroll-behavior:contain;scroll-margin-top:90px}
+.transcript.plain .ia{line-height:1.7}
+.transcript.plain .seg{display:inline;padding:1px 0;margin:0;border-radius:3px;box-shadow:none;line-height:1.7;cursor:pointer}
+.transcript.plain:not(.answered) .seg:hover{background:var(--soft)}
+.transcript.plain.answered .seg{cursor:default}
+.transcript.plain .seg:focus-visible{outline:2px solid var(--ind);outline-offset:1px}
+.transcript.plain .seg.correct{padding:1px 3px;box-shadow:inset 0 -2px 0 var(--ok)}
+.transcript.plain .seg.wrong{padding:1px 3px;box-shadow:inset 0 -2px 0 var(--bad)}
+#findq{scroll-margin-top:90px}

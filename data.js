@@ -133,40 +133,36 @@ window.DPA = {
         { q: 'Litar inte på informationen i chatten', a: 1, why: 'En rimlig tolkning av att hen dubbelkollar med lagledaren, men inte något hen sa. Den hör hemma i Tänker.' }
       ] },
     { id: 'hitta', title: 'Hitta i intervjun', find: true,
-      intro: 'Tre korta intervjuer. Klicka på den mening i texten som svarar på frågan – det är så du hittar innehållet till empatikartan.',
+      intro: 'Läs intervjun med Jonas. Klicka på den mening som bäst svarar på frågan. Allt står inte rakt ut – ibland måste du läsa mellan raderna.',
       texts: [
-        { who: 'Sara, har spelat i laget i fem år', lines: [
-          { q: 'Berätta om en vanlig matchvecka.' },
-          { s: [['s1', 'Oftast får vi matchtiden i lagchatten på söndagen.'], ['s2', 'Men det skrivs så mycket annat där att den lätt försvinner.'], ['s3', 'Jag blir ärligt talat ganska irriterad när jag måste scrolla bakåt i en halvtimme.'], ['s4', 'Så jag tar en skärmdump av matchtiden direkt när den kommer.']] },
-          { q: 'Hur känns det inför matchen?' },
-          { s: [['s5', 'Ibland undrar jag om jag har missat en ändring.'], ['s6', 'Det bästa vore om jag bara kunde se nästa match på ett ställe.']] }
-        ] },
-        { who: 'Ali, ny i laget', lines: [
-          { q: 'Hur var det att börja i laget?' },
-          { s: [['a1', 'Jag hittade laget via en kollega, inte via hemsidan.'], ['a2', 'Första träningen visste jag inte ens vilken plan vi skulle vara på.'], ['a3', 'Jag stod och väntade vid fel grind i tio minuter.'], ['a4', 'Det kändes lite pinsamt, alla andra verkade känna varandra.']] },
-          { q: 'Och sedan?' },
-          { s: [['a5', 'Jag tänkte faktiskt att jag inte skulle komma tillbaka.'], ['a6', 'Men en i laget sms:ade och frågade hur det gick, och då kom jag ändå.']] }
-        ] },
-        { who: 'Kim, lagledare', lines: [
-          { q: 'Hur planerar du inför en match?' },
-          { s: [['k1', 'Jag skickar ut en fråga i chatten på måndagen om vilka som kan spela.'], ['k2', 'Sedan får jag kanske fem svar, resten säger ingenting.'], ['k3', 'På torsdagen ringer jag runt till dem som inte svarat.'], ['k4', 'Det tar en hel kväll, och jag är helt slut efteråt.']] },
-          { q: 'Vad tänker du om det?' },
-          { s: [['k5', 'Jag är rädd att folk tröttnar på att jag tjatar.'], ['k6', 'Jag skulle vilja veta vilka som kommer utan att behöva jaga någon.']] }
+        { who: 'Jonas, 41, målvakt, har spelat i laget i sex år', lines: [
+          { q: 'Hur ser en vanlig vecka ut för dig?' },
+          { s: [['j1', 'Jag har barnen varannan vecka, så det är egentligen bara de andra veckorna jag kan spela.'], ['j2', 'På barnveckorna är kvällarna fullbokade med läxor, middag och deras egna träningar.'], ['j3', 'Så jag lägger in matcherna i kalendern så fort jag vet när de är.']] },
+          { q: 'Hur får du veta när matcherna är?' },
+          { s: [['j4', 'Det beror lite på vem som orkar skriva i chatten den veckan.'], ['j5', 'Förra månaden kom tiden på torsdagskvällen, och matchen var på fredagen.'], ['j6', 'Då hade jag redan lovat barnen bio, så det blev inget för min del.'], ['j7', 'Laget fick spela utan målvakt och förlorade med tio mål.']] },
+          { q: 'Hur var det för dig?' },
+          { s: [['j8', 'Jag läste resultatet på väg ut från bion och kände mig som en svikare.'], ['j9', 'Någon hade skrivit en syrlig kommentar om att målvakten var borta, igen.'], ['j10', 'Jag svarade inte, jag lade bara ifrån mig telefonen.']] },
+          { q: 'Har du pratat med någon om det?' },
+          { s: [['j11', 'Jag tog upp det med Kim efter nästa träning.'], ['j12', 'Hon sa att hon inte heller får besked i tid från hallen, så det är inte hennes fel.'], ['j13', 'Efter det har jag börjat ringa hallen själv för att höra hur bokningarna ser ut.']] },
+          { q: 'Varför fortsätter du spela?' },
+          { s: [['j14', 'Det är ärligt talat den enda gången i veckan jag gör något bara för min egen skull.'], ['j15', 'När jag står i mål tänker jag inte på jobbet eller på hämtningar.'], ['j16', 'Fast ibland undrar jag om laget vore bättre med någon som alltid kan.']] },
+          { q: 'Hur skulle det se ut om allt fungerade?' },
+          { s: [['j17', 'Jag skulle vilja veta matchtiderna för hela säsongen redan i augusti.'], ['j18', 'Då kunde jag planera barnveckorna runt dem.'], ['j19', 'Och när jag inte kan borde det finnas en reservmålvakt som får veta det i god tid.'], ['j20', 'Sms funkar bäst för mig – chatten stänger jag av på barnveckorna.']] }
         ] }
       ],
       items: [
-        { text: 0, q: 'Var i texten känner Sara sig irriterad?', a: ['s3'], cat: 'Känner', why: 'Hon säger det rakt ut: ”ganska irriterad”. Känslor hör hemma i Känner.' },
-        { text: 0, q: 'Var beskriver Sara något hon gör för att lösa problemet?', a: ['s4'], cat: 'Gör', why: 'Skärmdumpen är en egen lösning – en omväg. Sådant hör hemma i Gör och visar att det finns ett behov.' },
-        { text: 0, q: 'Var finns en oro som Sara bär på?', a: ['s5'], cat: 'Tänker', why: 'Hon undrar om hon missat något. En oro eller ett tvivel hör hemma i Tänker.' },
-        { text: 0, q: 'Var uttrycker Sara ett behov?', a: ['s6'], cat: 'Behov och mål', why: 'Hon vill se nästa match på ett ställe. Ett behov att ringa in – men lägg märke till att hon beskriver vad, inte hur.' },
-        { text: 1, q: 'Var beskriver Ali en känsla?', a: ['a4'], cat: 'Känner', why: '”Pinsamt” är en känsla. Den förklarar varför första gången blev jobbig.' },
-        { text: 1, q: 'Var avslöjar Ali en tanke han inte sa till laget?', a: ['a5'], cat: 'Tänker', why: 'Han tänkte sluta men sa det inte. Sådant som inte sägs högt hör hemma i Tänker.' },
-        { text: 1, q: 'Var finns ett hinder för en ny spelare?', a: ['a2', 'a3'], cat: 'Hinder och frustrationer', why: 'Att inte veta vilken plan det är – och stå vid fel grind – är ett konkret hinder.' },
-        { text: 1, q: 'Var finns en insikt som skulle kunna bli en POV?', a: ['a6'], cat: 'Insikt', why: 'Det var ett personligt sms, inte information, som fick honom att komma tillbaka. Det överraskar och förklarar ett beteende.' },
-        { text: 2, q: 'Var beskriver Kim vad hon gör?', a: ['k1', 'k3'], cat: 'Gör', why: 'Att skicka frågor och ringa runt är beteenden. De hör hemma i Gör.' },
-        { text: 2, q: 'Var beskriver Kim en känsla?', a: ['k4'], cat: 'Känner', why: '”Helt slut” är en känsla – och visar vad problemet kostar henne.' },
-        { text: 2, q: 'Var finns en oro som Kim bär på?', a: ['k5'], cat: 'Tänker', why: 'Hon är rädd att folk tröttnar. En oro hör hemma i Tänker.' },
-        { text: 2, q: 'Var finns hindret i Kims planering?', a: ['k2'], cat: 'Hinder och frustrationer', why: 'De flesta svarar inte. Det är hindret som gör att hon måste ringa runt.' }
+        { text: 0, q: 'Var visar Jonas en negativ känsla kopplad till en händelse?', a: ['j8'], cat: 'Känner', why: 'Han beskriver hur han upplevde sig själv efter matchen. Känslan säger mer om vad som står på spel än själva missen.' },
+        { text: 0, q: 'Var finns en förutsättning i hans liv som styr när han över huvud taget kan spela?', a: ['j1'], cat: 'Hinder och frustrationer', why: 'Ingen kan ändra på den, så en lösning måste fungera med den.' },
+        { text: 0, q: 'Var tar Jonas på sig en uppgift som egentligen inte borde vara hans?', a: ['j13'], cat: 'Gör', why: 'En omväg han hittat på själv. Omvägar visar att systemet inte fungerar.' },
+        { text: 0, q: 'Var framgår det att informationen kommer oförutsägbart?', a: ['j4', 'j5'], cat: 'Hinder och frustrationer', why: 'Det hänger på vem som orkar, och ibland kommer beskedet dagen innan.' },
+        { text: 0, q: 'Var finns en tanke han knappast skulle säga högt i laget?', a: ['j16'], cat: 'Tänker', why: 'Ett tvivel om sin egen plats. Sådant som inte sägs högt hör hemma i Tänker.' },
+        { text: 0, q: 'Var reagerar han med ett beteende i stället för med ord?', a: ['j10'], cat: 'Gör', why: 'Han säger inte vad han känner, men handlingen visar det. Titta på vad folk gör, inte bara vad de säger.' },
+        { text: 0, q: 'Var finns en insikt om vad laget betyder för honom – utöver själva spelet?', a: ['j14', 'j15'], cat: 'Insikt', why: 'Laget är hans enda egentid. Det förklarar varför det svider så mycket att missa.' },
+        { text: 0, q: 'Var beskriver han hur han försöker hålla ordning trots osäkerheten?', a: ['j3'], cat: 'Gör', why: 'En vana han har för att klara vardagen – och den fungerar bara om tiderna kommer i tid.' },
+        { text: 0, q: 'Var visar det sig att problemet inte ligger där man först skulle tro?', a: ['j12'], cat: 'Insikt', why: 'Det är inte lagledaren som slarvar – beskedet saknas redan tidigare i kedjan. En insikt som kan flytta hela POV:n.' },
+        { text: 0, q: 'Var uttrycker han ett behov som handlar om framförhållning?', a: ['j17', 'j18'], cat: 'Behov och mål', why: 'Han beskriver vad han vill kunna göra, inte hur det ska lösas tekniskt.' },
+        { text: 0, q: 'Var finns något som avgör vilken kanal en lösning kan använda?', a: ['j20'], cat: 'Gör', why: 'Ett beteende som blir ett krav: om lösningen bara bor i chatten når den inte honom.' },
+        { text: 0, q: 'Var finns ett behov som handlar om laget snarare än om honom själv?', a: ['j19'], cat: 'Behov och mål', why: 'Han vill inte att laget ska stå utan målvakt igen. Behovet gäller hela laget.' }
       ] },
     { id: 'karta', title: 'Fyll empatikartan', map: true, person: 'Maja',
       intro: 'En längre intervju med Maja. Klicka på meningen som svarar på frågan – insikten hamnar som en post-it på empatikartan.',
