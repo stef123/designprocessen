@@ -158,6 +158,14 @@
   let cur = D.exercises[0].id, idx = 0, answered = false, right = 0;
   const shuffle = (arr) => { const r = arr.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
   function prepare(x) {
+    if (x.pool) {
+      x.items = shuffle(x.pool).slice(0, x.pick).map((it) => {
+        if (!it.choices) return it;
+        const order = shuffle(it.choices.map((c, i) => i));
+        return { ...it, choices: order.map((i) => it.choices[i]), kinds: it.kinds && order.map((i) => it.kinds[i]), a: order.indexOf(it.a) };
+      });
+      return;
+    }
     if (!x.variants) return;
     const opts = x.variants.map((v, i) => i).filter((i) => x.variants.length < 2 || i !== x.vi);
     x.vi = opts[Math.floor(Math.random() * opts.length)];
@@ -185,7 +193,7 @@
   }
   function renderEx() {
     const x = D.exercises.find((e) => e.id === cur);
-    if (idx === 0 && x.variants) prepare(x);
+    if (idx === 0 && (x.variants || x.pool)) prepare(x);
     const it = x.items[idx];
     if (!it) {
       const best = Math.max(scores[x.id] ?? 0, right), first = scores[x.id] == null;
@@ -213,7 +221,7 @@
     const ctx = x.context ? `<blockquote class="transcript">${x.context.map((l, i) => `<p><b>${i % 2 ? 'Spelaren' : 'Du'}:</b> ${esc(l)}</p>`).join('')}</blockquote>` : '';
     $('#exbox').innerHTML = `<h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>${ctx}
       <div class="progress-row"><div class="progress" aria-hidden="true"><i style="width:${(Math.max(idx - 1, 0) / x.items.length) * 100}%" data-w="${(idx / x.items.length) * 100}%"></i></div><span class="pcount">${idx + 1} / ${x.items.length}</span></div>
-      <p class="q">${x.choose ? esc(it.q) + ': välj den bästa' : esc(it.q)}</p>
+      ${it.pov ? `<div class="povcard"><span>POV</span>${esc(it.pov)}</div><p class="q">Vilken HMW-fråga bygger bäst vidare på POV:n?</p>` : `<p class="q">${x.choose ? esc(it.q) + ': välj den bästa' : esc(it.q)}</p>`}
       <div class="answers ${x.choose ? 'col' : ''}">${opts.map((o, i) => `<button data-a="${i}"><kbd aria-hidden="true">${i + 1}</kbd>${esc(o)}</button>`).join('')}</div>
       <p class="hint">Tips: svara med siffertangenterna, gå vidare med Enter.</p>
       <div id="fb" aria-live="polite"></div>`;
@@ -363,9 +371,9 @@
     answered = true;
     const it = x.items[idx], ok = +b.dataset.a === it.a; if (ok) right++;
     const correct = (x.choose ? it.choices : x.options)[it.a];
-    $('#exbox').querySelectorAll('[data-a]').forEach((btn) => { btn.disabled = true; if (+btn.dataset.a === it.a) btn.classList.add('correct'); });
+    $('#exbox').querySelectorAll('[data-a]').forEach((btn) => { btn.disabled = true; if (+btn.dataset.a === it.a) btn.classList.add('correct'); if (it.kinds) btn.insertAdjacentHTML('beforeend', `<span class="kind">${esc(it.kinds[+btn.dataset.a])}</span>`); });
     if (!ok) b.classList.add('wrong');
-    $('#fb').innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}"><b>${ok ? '✓ Rätt.' : 'Inte riktigt – rätt svar: ' + esc(correct) + '.'}</b> ${esc(it.why)}</div><div class="row"><button class="on" data-act="next">${idx + 1 < x.items.length ? 'Nästa' : 'Se resultat'} <span aria-hidden="true">→</span></button></div>`;
+    $('#fb').innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}"><b>${ok ? '✓ Rätt.' : 'Inte riktigt – rätt svar: ' + esc(correct) + (/[.?!]$/.test(correct) ? '' : '.')}</b> ${esc(it.why)}</div><div class="row"><button class="on" data-act="next">${idx + 1 < x.items.length ? 'Nästa' : 'Se resultat'} <span aria-hidden="true">→</span></button></div>`;
     $('#fb [data-act=next]').focus({ preventScroll: true });
   });
 
